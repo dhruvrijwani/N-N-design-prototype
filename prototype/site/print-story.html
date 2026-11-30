@@ -29,22 +29,11 @@
 
   /* one long page: a single sky runs behind the whole story and blends from page to page
      (painted by the script below), so pages have no edges. Each picture keeps only its
-     characters and scenery, and fades out softly at its edges rather than being cut off */
+     characters and scenery */
   [data-f="book"] { background-color: var(--bg-solid, #2f2b22); }
   .sp__art .sky, .sp__art .grid { display: none; }
   .sp--circle .sky, .sp--tri .sky, .sp--circle .grid, .sp--tri .grid { display: inline; }
-  .sp--full .sp__art, .sp--open .sp__art, .sp--spread .sp__art, .sp--quiet .sp__art, .sp--verse .sp__art {
-    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent);
-    mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent);
-  }
-  /* a picture beside the words fades only on the side that meets them */
-  .sp--split .sp__art { --side: linear-gradient(90deg, #000 84%, transparent);
-    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent), var(--side);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent), var(--side);
-    mask-composite: intersect;
-  }
-  .sp--split.is-flip .sp__art { --side: linear-gradient(90deg, transparent, #000 16%); }
+  /* the characters and scenery are never faded or cut; only the ground fades out where a page meets the next (story-art.js) */
   .sp__txt { position: relative; z-index: 1; box-sizing: content-box; max-width: 30rem; }
   .ln { font: 400 clamp(1.25rem, 1rem + .95vw, 1.875rem)/1.45 var(--serif); letter-spacing: -.005em; text-wrap: pretty; }
   .ln + .ln { margin-top: .55em; }
@@ -162,7 +151,7 @@
     .ln--mid { font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3rem); font-weight: 500; line-height: 1.12; letter-spacing: -.015em; }
   .is-night .ln { text-shadow: none; }
     .sp--split { grid-template-columns: 1fr; }
-    .sp--split .sp__art, .sp--split.is-flip .sp__art { aspect-ratio: 1; order: 0 !important; --side: linear-gradient(#000, #000); }
+    .sp--split .sp__art, .sp--split.is-flip .sp__art { aspect-ratio: 1; order: 0 !important; }
     .sp--split .sp__txt { padding: 32px var(--gutter) 48px; justify-self: start; }
     .sp--open { min-height: calc(100svh - var(--header-h) - var(--sbh)); }
     .sp--quiet { min-height: 70svh; }

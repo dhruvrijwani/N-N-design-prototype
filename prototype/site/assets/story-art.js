@@ -49,9 +49,15 @@
     var h = w * .42;
     return '<g' + (cls ? ' class="' + cls + '"' : '') + ' fill="' + c + '"><circle cx="' + n(x + w * .27) + '" cy="' + n(y + h * .62) + '" r="' + n(w * .19) + '"/><circle cx="' + n(x + w * .5) + '" cy="' + n(y + h * .42) + '" r="' + n(w * .26) + '"/><circle cx="' + n(x + w * .74) + '" cy="' + n(y + h * .64) + '" r="' + n(w * .18) + '"/><rect x="' + n(x + w * .08) + '" y="' + n(y + h * .62) + '" width="' + n(w * .84) + '" height="' + n(h * .45) + '" rx="' + n(h * .22) + '"/></g>';
   }
+  // the ground fades out towards the bottom of the page, so it melts into the next page's sky
+  function fade(c, top, bottom) { var g = id('gf'); return { def: '<defs><linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + top + '" x2="0" y2="' + bottom + '"><stop offset="0" stop-color="' + c + '"/><stop offset=".5" stop-color="' + c + '"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></linearGradient></defs>', fill: 'url(#' + g + ')' }; }
   function hills(w, h, y, c, c2) {
-    return (c2 ? '<path d="M0 ' + (y - 40) + 'C' + w * .2 + ' ' + (y - 110) + ' ' + w * .4 + ' ' + (y - 20) + ' ' + w * .62 + ' ' + (y - 70) + 'S' + w * .9 + ' ' + (y - 60) + ' ' + w + ' ' + (y - 90) + 'V' + h + 'H0Z" fill="' + c2 + '"/>' : '') +
-      '<path d="M0 ' + y + 'C' + w * .25 + ' ' + (y - 70) + ' ' + w * .5 + ' ' + (y - 60) + ' ' + w * .72 + ' ' + (y - 24) + 'S' + w * .95 + ' ' + (y - 34) + ' ' + w + ' ' + (y - 40) + 'V' + h + 'H0Z" fill="' + c + '"/>';
+    var f1 = c2 ? fade(c2, y - 110, h) : null, f2 = fade(c, y - 70, h);
+    // and softly at its left and right ends, so it never stops in a hard line in the middle of a spread
+    var m = id('hm'), gx = id('hx');
+    var mask = '<defs><linearGradient id="' + gx + '"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="' + m + '" maskUnits="userSpaceOnUse" x="0" y="0" width="' + w + '" height="' + h + '"><rect width="' + w + '" height="' + h + '" fill="url(#' + gx + ')"/></mask></defs>';
+    return mask + '<g mask="url(#' + m + ')">' + (c2 ? f1.def + '<path d="M0 ' + (y - 40) + 'C' + w * .2 + ' ' + (y - 110) + ' ' + w * .4 + ' ' + (y - 20) + ' ' + w * .62 + ' ' + (y - 70) + 'S' + w * .9 + ' ' + (y - 60) + ' ' + w + ' ' + (y - 90) + 'V' + h + 'H0Z" fill="' + f1.fill + '"/>' : '') +
+      f2.def + '<path d="M0 ' + y + 'C' + w * .25 + ' ' + (y - 70) + ' ' + w * .5 + ' ' + (y - 60) + ' ' + w * .72 + ' ' + (y - 24) + 'S' + w * .95 + ' ' + (y - 34) + ' ' + w + ' ' + (y - 40) + 'V' + h + 'H0Z" fill="' + f2.fill + '"/></g>';
   }
   function arcs(x, y, s, c, dir) { // sound waves
     var o = '', d = dir || -1;
@@ -150,7 +156,8 @@
   var W = 1600, H = 900;
   function mSky(cnt, seed) { return sky(W, H, M.a, M.b) + field(cnt, W, H * .7, seed, M.st); }
   var moonS = {
-    open: function () { return svg(W, H, mSky(70, 3) + glow(800, 760, 520, M.moon, .3) + '<circle cx="800" cy="770" r="260" fill="' + M.moon + '"/>' + hills(W, H, 790, M.h2, M.h1) + elephant(980, 742, .55, { trunk: 'up', flip: true })); },
+    // the rising moon is trimmed at the horizon, so it never shows through the softened ground
+    open: function () { var c = id('hz'); return svg(W, H, mSky(70, 3) + '<defs><clipPath id="' + c + '"><rect width="' + W + '" height="790"/></clipPath></defs><g clip-path="url(#' + c + ')">' + glow(800, 760, 520, M.moon, .3) + '<circle cx="800" cy="770" r="260" fill="' + M.moon + '"/></g>' + hills(W, H, 790, M.h2, M.h1) + elephant(980, 742, .55, { trunk: 'up', flip: true })); },
     pages: [
       { l: 'full', pos: 'tr', art: function () { return svg(W, H, mSky(40, 11) + crescent(300, 170, 70, M.moon) + hills(W, H, 820, M.h2, M.h1) + elephant(470, 760, 1.25, { flip: true }) + elephant(700, 770, .6, { flip: true, trunk: 'up' })); } },
       { l: 'split', big: [1], art: function () { return svg(800, 900, sky(800, 900, M.a, M.b) + field(26, 800, 380, 5, M.st) + hills(800, 900, 860, M.h2) + elephant(400, 830, 1.9, { flip: true, trunk: 'up' }) + elephant(470, 592, .78, { flip: true, trunk: 'up' })); } },
@@ -166,7 +173,7 @@
       { l: 'split', mid: [1], art: function () { return svg(800, 900, sky(800, 900, M.a, M.b) + field(14, 800, 320, 77, M.st) + hills(800, 900, 860, M.h2) + elephant(480, 820, 1.7, { trunk: 'up' }) + face(361, 512, 40, M.moon, M.a)); } },
       { l: 'full', pos: 'bl', art: function () {
         var ring = ''; for (var i = 0; i < 10; i++) { var a = i / 10 * Math.PI * 2; ring += star(1060 + Math.cos(a) * 250, 520 + Math.sin(a) * 170, 12 + (i % 3) * 8, i % 2 ? M.moon : M.st); }
-        return svg(W, H, sky(W, H, M.a, M.b) + field(90, W, H * .7, 17, M.st, .7) + moon(1320, 170, 220, M.moon) + hills(W, H, 840, M.h2) + elephant(1060, 790, 1, { trunk: 'up', flip: true }) + ring);
+        return svg(W, H, sky(W, H, M.a, M.b) + field(90, W, H * .7, 17, M.st, .7) + moon(1380, 290, 140, M.moon) + hills(W, H, 840, M.h2) + elephant(1060, 790, 1, { trunk: 'up', flip: true }) + ring);
       } },
       { l: 'spread', art: function () {
         var ring = ''; for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2; ring += star(800 + Math.cos(a) * 300, 460 + Math.sin(a) * 260, 10 + (i % 4) * 6, i % 3 ? M.st : M.moon); }
