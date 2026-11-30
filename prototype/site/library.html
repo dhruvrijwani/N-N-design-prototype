@@ -31,7 +31,12 @@
   .lhead p { max-width: 32em; color: rgba(248, 242, 235, .78); font-size: var(--fs-lead); }
   .lhead__art { position: relative; width: min(320px, 72%); margin-inline: auto; color: var(--night); --p-soft: #f6f2ec; }
   .lhead__art::before { content: ""; position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(circle, rgba(228, 171, 92, .32), rgba(228, 171, 92, 0) 65%); filter: blur(18px); }
-  .lhead__art svg { position: relative; }
+  .lhead__art img { position: relative; display: block; width: 100%; height: auto; }
+  /* Lumi with a few things from his adventures floating around him */
+  .lhead__lumi { position: relative; z-index: 1; width: 78%; margin-inline: auto; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .35)); }
+  .lhead__obj { position: absolute !important; z-index: 2; width: var(--w, 22%) !important; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35)); animation: bob 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) * -1)); } }
+  @media (prefers-reduced-motion: reduce) { .lhead__obj { animation: none; } }
 
   .series { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 32px; margin-bottom: 32px; }
   .series h2 { margin-top: 10px; }
@@ -60,7 +65,7 @@
 </head>
 <body data-page="library" class="lw-page">
 <main>
-  <section class="night" data-build="native" data-build-label="Image with text, section colours set to navy and gold (Stiletto sets colours per section), as Lumi’s page" data-note="1">
+  <section class="night" data-build="native" data-build-label="Image with text, section colours set to navy and gold (Stiletto sets colours per section), as Lumi’s page. Lumi with objects from his adventures around him: one composed image, or small CSS" data-note="1">
     <div class="wrap lhead">
       <div class="rv">
         <span class="kicker">Lumi’s Library</span>
@@ -68,7 +73,15 @@
         <p>Picture books for curious little minds, and gentle stories that make growing up’s little challenges easier to talk about.</p>
         <a class="btn btn--line-light" href="prints.html" style="margin-top:28px">Spin Lumi’s wheel</a>
       </div>
-      <div class="lhead__art rv" data-art="lumi"></div>
+      <div class="lhead__art rv">
+        <div class="lhead__lumi" data-art="lumi"></div>
+        <img class="lhead__obj" src="assets/img/lumi/obj-balloon.webp" alt="" style="left:-6%;top:-4%;--w:20%;--r:-4deg">
+        <img class="lhead__obj" src="assets/img/lumi/obj-moon.webp" alt="" style="right:-4%;top:-8%;--w:20%;--d:-2s;--r:6deg">
+        <img class="lhead__obj" src="assets/img/lumi/obj-star.webp" alt="" style="right:-12%;top:38%;--w:14%;--d:-4s;--r:8deg">
+        <img class="lhead__obj" src="assets/img/lumi/obj-key.webp" alt="" style="left:-16%;top:44%;--w:24%;--d:-1s;--r:-6deg">
+        <img class="lhead__obj" src="assets/img/lumi/obj-train.webp" alt="" style="left:-10%;bottom:-8%;--w:28%;--d:-3s;--r:-2deg">
+        <img class="lhead__obj" src="assets/img/lumi/obj-boat.webp" alt="" style="right:-14%;bottom:-6%;--w:30%;--d:-5s;--r:3deg">
+      </div>
     </div>
   </section>
 

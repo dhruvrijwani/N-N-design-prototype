@@ -26,10 +26,15 @@
 
   /* the sky: a moon and a few stars that twinkle */
   .sky { position: absolute; inset: 0; pointer-events: none; }
-  .sky__moon { position: absolute; top: clamp(18px, 4vw, 56px); left: 46%; width: clamp(34px, 4vw, 56px); color: var(--glow-2); filter: drop-shadow(0 0 18px rgba(243, 211, 154, .45)); }
+  .sky__moon { position: absolute; top: clamp(18px, 4vw, 56px); left: 46%; width: clamp(40px, 4.6vw, 70px); filter: drop-shadow(0 0 18px rgba(243, 211, 154, .45)); }
+  .sky__gold { position: absolute; width: var(--s, 28px); filter: drop-shadow(0 0 12px rgba(243, 211, 154, .4)); animation: glint 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes glint { 0%, 100% { opacity: .8; transform: scale(.9) rotate(-5deg); } 50% { opacity: 1; transform: scale(1) rotate(5deg); } }
+  .sky__balloon { position: absolute; top: clamp(24px, 4vw, 60px); left: 36%; width: clamp(38px, 4.2vw, 60px); filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); animation: drift 9s ease-in-out infinite; }
+  @keyframes drift { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(10px, -14px) rotate(3deg); } }
   .sky__star { position: absolute; width: var(--s, 12px); color: var(--glow-2); animation: twinkle 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
   @keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
   @media (max-width: 989px) { .sky__moon { left: auto; right: 22px; } .sky__star--d { display: none; } }
+  @media (max-width: 749px) { .sky__balloon, .sky__gold { display: none; } }
 
   /* the wheel, as the hero */
   .lw { display: grid; gap: 32px; padding-block: clamp(44px, 6vw, 96px) clamp(84px, 9vw, 140px); grid-template-areas: "copy" "wheel" "act" "pick"; }
@@ -63,7 +68,7 @@
 
   .result { position: relative; min-height: 132px; margin-top: 24px; padding: 22px 24px; border: 1px solid rgba(243, 211, 154, .28); border-radius: 18px; background: var(--night-2); transition: opacity var(--t-fast) var(--ease); }
   .result.has-book { display: grid; grid-template-columns: clamp(84px, 9vw, 112px) 1fr; gap: 20px; align-items: start; }
-  .result__cover { width: 100%; aspect-ratio: 387/358; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 24px rgba(0, 0, 0, .4); transform: rotate(-3deg); animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .result__cover { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, .4); transform: rotate(-3deg); animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
   @keyframes pop { from { transform: rotate(-3deg) scale(.6); opacity: 0; } }
   .result .t-h2 { margin: 8px 0 6px; }
   .result p.muted { color: rgba(248, 242, 235, .7); }
@@ -76,9 +81,10 @@
   .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 12px; margin-top: 20px; }
   @media (min-width: 750px) { .picks { grid-template-columns: repeat(6, 1fr); gap: 20px; } }
   .pick { display: grid; justify-items: center; gap: 12px; text-align: center; color: var(--cream); }
-  .pick__img { width: clamp(76px, 9vw, 112px); aspect-ratio: 1; border-radius: 50%; background-image: url(assets/img/lumi-wheel-base.webp); background-size: 330%; box-shadow: 0 0 0 3px var(--night-3), 0 12px 26px rgba(0, 0, 0, .45); filter: brightness(1.12) saturate(1.08); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow var(--t-fast) var(--ease); }
+  .pick__img { display: block; width: clamp(76px, 9vw, 112px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 3px var(--night-3), 0 12px 26px rgba(0, 0, 0, .45); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow var(--t-fast) var(--ease); }
   .pick:hover .pick__img, .pick:focus-visible .pick__img { transform: translateY(-4px) scale(1.06); box-shadow: 0 0 0 3px var(--glow-2), 0 16px 30px rgba(0, 0, 0, .5); }
   .pick.is-on .pick__img { box-shadow: 0 0 0 3px var(--glow), 0 0 26px rgba(243, 211, 154, .55); }
+  .pick__img img { width: 100%; height: 100%; object-fit: cover; }
   .pick__name { font: 400 var(--fs-small)/1.25 var(--serif); }
   .pick.is-on .pick__name { color: var(--glow-2); }
   .pick:focus-visible { outline: none; }
@@ -106,21 +112,21 @@
   .libband { display: grid; gap: 36px; align-items: center; }
   @media (min-width: 990px) { .libband { grid-template-columns: 1fr 1fr; gap: 72px; } }
   .libband__covers { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 40px 6px 10px; }
-  .libband__covers img { width: 100%; aspect-ratio: 387/358; object-fit: cover; border-radius: 6px; box-shadow: 0 12px 26px rgba(17, 27, 47, .16); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
-  .libband__covers img:nth-child(1) { transform: rotate(-5deg) translateY(6px); }
-  .libband__covers img:nth-child(2) { position: relative; z-index: 1; transform: translateY(-14px); }
-  .libband__covers img:nth-child(3) { transform: rotate(5deg) translateY(6px); }
-  .libband__covers:hover img { transform: translateY(-6px); }
-  .libband__lumi { position: absolute; z-index: 2; right: -4px; top: -6px; width: clamp(84px, 10vw, 120px); color: var(--night); --p-soft: #fff; transform: rotate(6deg); }
-  .libband__lumi svg { display: block; width: 100%; height: auto; }
-  .libband__star { position: absolute; z-index: 2; width: 18px; color: var(--glow); }
+  .libband__covers > img:not(.libband__star) { width: 100%; aspect-ratio: 387/358; object-fit: cover; border-radius: 6px; box-shadow: 0 12px 26px rgba(17, 27, 47, .16); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+  .libband__covers > img:nth-child(1) { transform: rotate(-5deg) translateY(6px); }
+  .libband__covers > img:nth-child(2) { position: relative; z-index: 1; transform: translateY(-14px); }
+  .libband__covers > img:nth-child(3) { transform: rotate(5deg) translateY(6px); }
+  .libband__covers:hover > img:not(.libband__star) { transform: translateY(-6px); }
+  .libband__lumi { position: absolute; z-index: 2; right: -2px; top: -34px; width: clamp(88px, 10.5vw, 128px); filter: drop-shadow(0 10px 14px rgba(17, 27, 47, .22)); }
+  .libband__lumi img { display: block; width: 100%; height: auto; }
+  .libband__star { position: absolute; z-index: 2; width: 20px; height: auto; filter: drop-shadow(0 3px 4px rgba(17, 27, 47, .18)); }
   .lw-card .kicker { color: var(--card-ink); }
   .lw-card p.muted { color: var(--card-ink); }
   .btn--night { background: var(--night); border-color: var(--night); color: var(--cream); }
   .btn--night:hover { background: var(--night-3); border-color: var(--night-3); }
   .lw-card__fine { margin-top: 20px; font: 500 10px/1.5 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--card-ink); }
 
-  @media (prefers-reduced-motion: reduce) { .sky__star, .wheel__hub, .bulbs circle.b { animation: none !important; } .spark { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .sky__star, .sky__gold, .sky__balloon, .wheel__hub, .bulbs circle.b { animation: none !important; } .spark { display: none; } }
 </style>
 </head>
 <body data-page="prints" class="lw-page">
@@ -128,11 +134,13 @@
 <main>
   <section class="night" id="wheel" data-build="custom" data-build-label="Custom section (nn-lumi-wheel): navy background, moon and twinkling stars, hill edge, and the wheel below. Heading with the gold word is part of this section" data-note="1">
     <div class="sky" aria-hidden="true">
-      <svg class="sky__moon" viewBox="0 0 48 48"><path fill="currentColor" d="M30 4a20 20 0 1 0 14 33A17 17 0 0 1 30 4z"/></svg>
+      <img class="sky__moon" src="assets/img/lumi/obj-moon.webp" alt="">
+      <img class="sky__balloon" src="assets/img/lumi/obj-balloon.webp" alt="">
       <svg class="sky__star" style="top:12%;left:8%;--s:10px"><use href="#star4"/></svg>
       <svg class="sky__star" style="top:30%;left:50%;--s:14px;--d:-1.2s"><use href="#star4"/></svg>
       <svg class="sky__star" style="top:8%;left:62%;--s:9px;--d:-2s"><use href="#star4"/></svg>
-      <svg class="sky__star" style="top:16%;right:6%;--s:16px;--d:-.6s"><use href="#star4"/></svg>
+      <img class="sky__gold" src="assets/img/lumi/obj-star.webp" alt="" style="top:15%;right:5%;--s:clamp(22px, 2.4vw, 34px);--d:-.6s">
+      <img class="sky__gold sky__gold--d" src="assets/img/lumi/obj-star.webp" alt="" style="top:34%;left:41%;--s:18px;--d:-2.2s">
       <svg class="sky__star sky__star--d" style="top:60%;left:3%;--s:11px;--d:-2.6s"><use href="#star4"/></svg>
       <svg class="sky__star" style="top:52%;right:3%;--s:10px;--d:-1.6s"><use href="#star4"/></svg>
       <svg class="sky__star sky__star--d" style="top:44%;left:47%;--s:12px;--d:-.3s"><use href="#star4"/></svg>
@@ -143,7 +151,7 @@
         <h1 class="t-display">Where will Lumi venture <em>tonight?</em></h1>
         <p>Inside every box is Lumi’s spin wheel. Each slice is one of his adventures from the Library. Spin it, start the story together, then find the book.</p>
       </div>
-      <div class="lw__wheel rv" data-f="stage" data-build="todo" data-build-label="The printed wheel, upscaled from a phone screenshot: needs the original artwork file (wheel and spinner separately). Custom section: tap the wheel or the button, the whole wheel turns one way and the centre the other, the lamps chase, slices link to the Library" data-build-pos="br" data-note="2">
+      <div class="lw__wheel rv" data-f="stage" data-build="custom" data-build-label="The printed wheel from the original artwork file, as two layers (the six pictures, and Lumi’s centre with the arrow). Custom section: tap the wheel or the button, the whole wheel turns one way and the centre the other, the lamps chase, slices link to the Library" data-build-pos="br" data-note="2">
         <svg class="wheel__spin" viewBox="0 0 100 100" aria-hidden="true">
           <path d="M71 7.5 A46 46 0 0 1 96 46" fill="none" stroke="rgba(243,211,154,.7)" stroke-width=".45" stroke-dasharray="1.2 1.4"/>
           <path d="M96 46 A46 46 0 0 1 82 82" fill="none" stroke="rgba(243,211,154,.7)" stroke-width=".45" stroke-dasharray="1.2 1.4"/>
@@ -161,7 +169,7 @@
         <div class="btns"><button class="btn btn--glow" type="button" data-f="spin">Spin the wheel</button><a class="btn btn--line-light" href="library.html">Visit Lumi’s Library</a></div>
         <div class="result" data-f="result" aria-live="polite"><div><span class="kicker">Tonight’s adventure</span><p class="t-h2">Spin to find out.</p></div></div>
       </div>
-      <div class="lw__pick rv" data-build="custom" data-build-label="Six round pictures cut from the wheel (custom block). Tapping one spins the wheel to that adventure" data-build-pos="tr">
+      <div class="lw__pick rv" data-build="custom" data-build-label="The six adventure scenes from the artwork, as round pictures (custom block). Tapping one spins the wheel to that adventure" data-build-pos="tr">
         <span class="kicker">Or choose an adventure</span>
         <div class="picks" data-f="picks"></div>
       </div>
@@ -186,9 +194,9 @@
       <a class="libband__covers rv" href="library.html" aria-hidden="true" tabindex="-1">
         <img src="assets/img/books/book-01.webp" alt="" loading="lazy"><img src="assets/img/books/book-02.webp" alt="" loading="lazy"><img src="assets/img/books/book-03.webp" alt="" loading="lazy">
         <span class="libband__lumi" data-art="lumi"></span>
-        <svg class="libband__star" style="left:2%;top:18px"><use href="#star4"/></svg>
-        <svg class="libband__star" style="left:46%;top:0;width:13px"><use href="#star4"/></svg>
-        <svg class="libband__star" style="right:30%;bottom:-6px;width:14px"><use href="#star4"/></svg>
+        <img class="libband__star" src="assets/img/lumi/obj-star.webp" alt="" style="left:2%;top:14px">
+        <img class="libband__star" src="assets/img/lumi/obj-star.webp" alt="" style="left:46%;top:-4px;width:14px">
+        <img class="libband__star" src="assets/img/lumi/obj-star.webp" alt="" style="right:34%;bottom:-8px;width:16px">
       </a>
       <div class="rv">
         <span class="kicker">Lumi’s Library</span>
@@ -219,12 +227,10 @@
   for (var i = 0; i < 24; i++) { var a = i * 15 * Math.PI / 180; ring += '<circle class="b" cx="' + (50 + 43.6 * Math.sin(a)).toFixed(2) + '" cy="' + (50 - 43.6 * Math.cos(a)).toFixed(2) + '" r=".75"/>'; }
   f('bulbs').innerHTML = ring;
 
-  // round pictures cut from each slice of the wheel art (slice centre at 62% of the radius)
-  var D = 1 / 3.3;
+  // the six adventure scenes from the artwork, framed on their main characters
+  var OP = { 'whos-hiding': '58% 58%', 'living-sandcastle': '42% 50%', 'balloon-tree': '50% 52%', 'all-aboard': '55% 38%', 'sea-of-surprises': '40% 56%', 'knock-knock': '55% 45%' };
   f('picks').innerHTML = S.map(function (b, k) {
-    var a = k * seg * Math.PI / 180, cx = .5 + .31 * Math.sin(a), cy = .5 - .31 * Math.cos(a);
-    var px = ((cx - D / 2) / (1 - D) * 100).toFixed(1), py = ((cy - D / 2) / (1 - D) * 100).toFixed(1);
-    return '<button class="pick" type="button" data-k="' + k + '"><span class="pick__img" style="background-position:' + px + '% ' + py + '%"></span><span class="pick__name">' + b[0] + '</span></button>';
+    return '<button class="pick" type="button" data-k="' + k + '"><span class="pick__img"><img src="assets/img/lumi/scene-' + b[2] + '.webp" alt="" loading="lazy" style="object-position:' + OP[b[2]] + '"></span><span class="pick__name">' + b[0] + '</span></button>';
   }).join('');
   f('picks').addEventListener('click', function (e) { var b = e.target.closest('.pick'); if (b) spin(+b.getAttribute('data-k')); });
 
@@ -259,7 +265,7 @@
       var b = S[pick];
       document.querySelector('.pick[data-k="' + pick + '"]').classList.add('is-on');
       result.classList.add('has-book');
-      result.innerHTML = '<a href="library.html#' + b[2] + '" tabindex="-1" aria-hidden="true"><img class="result__cover" src="assets/img/books/book-0' + b[3] + '.webp" alt=""></a><div><span class="kicker">Tonight’s adventure</span><p class="t-h2">' + b[0] + '</p><p class="muted">' + b[1] + ' You start the story; they decide what happens next.</p><div class="btns"><a class="btn btn--sm btn--glow" href="library.html#' + b[2] + '">Find the book in the Library</a></div></div>';
+      result.innerHTML = '<a href="library.html#' + b[2] + '" tabindex="-1" aria-hidden="true"><img class="result__cover" src="assets/img/lumi/scene-' + b[2] + '.webp" alt="" style="object-position:' + OP[b[2]] + '"></a><div><span class="kicker">Tonight’s adventure</span><p class="t-h2">' + b[0] + '</p><p class="muted">' + b[1] + ' You start the story; they decide what happens next.</p><div class="btns"><a class="btn btn--sm btn--glow" href="library.html#' + b[2] + '">Find the book in the Library</a></div></div>';
       sparkle();
     }, reduce ? 50 : 4000);
   }
