@@ -24,8 +24,27 @@
   @media (max-width: 600px) { .sb { grid-template-columns: 1fr auto; } .sb__t { display: none; } }
 
   /* a page */
-  .sp { position: relative; display: grid; min-height: calc(100svh - var(--header-h) - var(--sbh)); overflow: hidden; background: var(--bg); color: var(--fg); }
+  .sp { position: relative; display: grid; min-height: calc(100svh - var(--header-h) - var(--sbh)); overflow: hidden; color: var(--fg); }
   .sp__art svg { display: block; width: 100%; height: 100%; }
+
+  /* one long page: a single sky runs behind the whole story and blends from page to page
+     (painted by the script below), so pages have no edges. Each picture keeps only its
+     characters and scenery, and fades out softly at its edges rather than being cut off */
+  [data-f="book"] { background-color: var(--bg-solid, #2f2b22); }
+  .sp__art .sky, .sp__art .grid { display: none; }
+  .sp--circle .sky, .sp--tri .sky, .sp--circle .grid, .sp--tri .grid { display: inline; }
+  .sp--full .sp__art, .sp--open .sp__art, .sp--spread .sp__art, .sp--quiet .sp__art, .sp--verse .sp__art {
+    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent);
+    mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent);
+  }
+  /* a picture beside the words fades only on the side that meets them */
+  .sp--split .sp__art { --side: linear-gradient(90deg, #000 84%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent), var(--side);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent), var(--side);
+    mask-composite: intersect;
+  }
+  .sp--split.is-flip .sp__art { --side: linear-gradient(90deg, transparent, #000 16%); }
   .sp__txt { position: relative; z-index: 1; box-sizing: content-box; max-width: 30rem; }
   .ln { font: 400 clamp(1.25rem, 1rem + .95vw, 1.875rem)/1.45 var(--serif); letter-spacing: -.005em; text-wrap: pretty; }
   .ln + .ln { margin-top: .55em; }
@@ -55,7 +74,6 @@
   .sp--split .sp__art svg { position: absolute; inset: 0; }
   .sp--split .sp__txt { align-self: center; justify-self: center; padding: clamp(40px, 6vw, 96px); }
   .sp--split.is-flip .sp__art { order: 2; }
-  .sp--split::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 80px; translate: -50% 0; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .14) 50%, transparent); pointer-events: none; }
 
   /* a round picture, like a vignette in a picture book */
   .sp--circle { place-content: center; justify-items: center; gap: clamp(24px, 4vh, 40px); padding: clamp(40px, 6vh, 72px) var(--gutter); text-align: center; }
@@ -131,7 +149,7 @@
   .is-in .g2 { transition-delay: .7s; } .is-in .g3 { transition-delay: 1.4s; }
 
   /* dim for bedtime */
-  body.is-dim .st .sp { filter: brightness(.6) saturate(.85); }
+  body.is-dim .st [data-f="book"] { filter: brightness(.6) saturate(.85); }
 
   /* phones: pictures above, words below */
   @media (max-width: 749px) {
@@ -144,8 +162,7 @@
     .ln--mid { font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3rem); font-weight: 500; line-height: 1.12; letter-spacing: -.015em; }
   .is-night .ln { text-shadow: none; }
     .sp--split { grid-template-columns: 1fr; }
-    .sp--split .sp__art { aspect-ratio: 1; order: 0 !important; }
-    .sp--split::after { display: none; }
+    .sp--split .sp__art, .sp--split.is-flip .sp__art { aspect-ratio: 1; order: 0 !important; --side: linear-gradient(#000, #000); }
     .sp--split .sp__txt { padding: 32px var(--gutter) 48px; justify-self: start; }
     .sp--open { min-height: calc(100svh - var(--header-h) - var(--sbh)); }
     .sp--quiet { min-height: 70svh; }
@@ -179,9 +196,17 @@
 
   // colours per page: Under One Moon stays at night, Dream Atlas in the sage sky,
   // Hush Hush grows darker page by page
+  function mix(a, b, t) {
+    var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), o = '#';
+    [16, 8, 0].forEach(function (s) { var c = Math.round(((x >> s) & 255) * (1 - t) + ((y >> s) & 255) * t); o += (c < 16 ? '0' : '') + c.toString(16); });
+    return o;
+  }
+  var N = S.pages.length + 1;
   var PAL = {
-    moon: function () { return { bg: 'linear-gradient(#26241c, #4d4434)', solid: '#2f2b22', fg: '#f8f2eb', night: true }; },
-    atlas: function () { return { bg: 'linear-gradient(#7e9e9f, #a7c0bf)', solid: '#8caaab', fg: '#262729' }; },
+    // night deepens toward the moon in the middle of the story, then darkens again for sleep
+    moon: function (k) { var c = mix('#26241c', '#4a4232', Math.sin(Math.PI * k / N) * .85); return { bg: c, solid: c, fg: '#f8f2eb', night: true }; },
+    // the sage sky breathes lighter and darker as the plane flies on
+    atlas: function (k) { var c = mix('#7e9e9f', '#a7c0bf', .5 + .5 * Math.sin(k * .9 - 1.2)); return { bg: c, solid: c, fg: '#262729' }; },
     hush: function (k) { var H = ART.shades, c = H[Math.min(k, H.length - 1)]; return { bg: 'linear-gradient(' + H[Math.max(0, Math.min(k, H.length) - 1)] + ', ' + c + ')', solid: c, fg: k >= 6 ? '#f3efe8' : '#2f2b24', night: k >= 6 }; }
   };
   function pal(k) { return PAL[key](k); }
@@ -226,8 +251,26 @@
 
   f('book').innerHTML = out;
 
+  // one sky for the whole story: a gradient that passes through each page's colour at the
+  // middle of that page, so the colour drifts as you read and no page has an edge
+  var book = f('book'), pages = [].slice.call(document.querySelectorAll('.sp'));
+  var GRID = key === 'atlas' ? 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="260"><g fill="none" stroke="#f8f2eb" stroke-width="1.2" opacity=".22"><path d="M0 130Q160 104 320 130"/><path d="M160 0Q176 130 160 260"/></g></svg>') + '"), ' : '';
+  book.style.setProperty('--bg-solid', pages[0].style.getPropertyValue('--bg-solid'));
+  function paint() {
+    var hgt = book.offsetHeight, stops = [];
+    pages.forEach(function (s, i) {
+      var c = s.style.getPropertyValue('--bg-solid');
+      if (!i) stops.push(c + ' 0px');
+      stops.push(c + ' ' + Math.round(s.offsetTop - book.offsetTop + s.offsetHeight / 2) + 'px');
+      if (i === pages.length - 1) stops.push(c + ' ' + hgt + 'px');
+    });
+    book.style.backgroundImage = GRID + 'linear-gradient(' + stops.join(', ') + ')';
+  }
+  paint();
+  if ('ResizeObserver' in window) new ResizeObserver(paint).observe(book); else window.addEventListener('resize', paint);
+
   // the reading bar takes the colour of the page you are on, and fills as you read
-  var sb = f('sb'), pages = [].slice.call(document.querySelectorAll('.sp'));
+  var sb = f('sb');
   function bar() {
     var book = f('book'), r = book.getBoundingClientRect(), h = r.height - window.innerHeight;
     sb.style.setProperty('--p', Math.max(0, Math.min(1, -r.top / Math.max(1, h))));
