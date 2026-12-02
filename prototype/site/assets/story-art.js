@@ -66,20 +66,30 @@
   }
   function note(x, y, s, c) { return '<g fill="' + c + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="0" rx="7" ry="5.5" transform="rotate(-20)"/><rect x="5" y="-30" width="2.6" height="30"/><path d="M7.6 -30q10 4 8 14q-2-7-8-8z"/></g>'; }
 
-  // the elephants are Lumi, from the brand artwork: the little elephant, and Mama and Papa larger.
-  // x, y = where the feet touch the ground. Lumi faces right in the artwork; without flip the elephant faces
-  // left, as the scenes were laid out. Lumi is one pose, so trunk, sleep and leg have no effect.
-  var LUMI = 'assets/img/lumi/lumi.webp', LW = 147, LH = 150;
+  // the little elephant (and Mama and Papa, larger). x, y = where its feet touch the ground
   function elephant(x, y, s, o) {
     o = o || {};
-    var sx = o.flip ? s : -s;
-    return (o.cls ? '<g class="' + o.cls + '">' : '') + '<g transform="translate(' + x + ' ' + y + ') scale(' + sx + ' ' + s + ')' + (o.rot ? ' rotate(' + (-o.rot) + ')' : '') + '">' +
-      '<ellipse cx="0" cy="-3" rx="58" ry="7" fill="#000" opacity=".18"/>' +
-      '<image href="' + LUMI + '" x="' + (-LW / 2) + '" y="' + (-LH) + '" width="' + LW + '" height="' + LH + '" preserveAspectRatio="xMidYMax meet"/>' +
+    var c = o.c || '#d3cabd', c2 = o.c2 || '#bcb1a2', ink = o.ink || '#2f2b24', sx = o.flip ? -s : s;
+    var trunks = {
+      down: 'M30 78C18 92 16 120 26 134C30 140 40 138 38 130C32 118 34 100 46 90Z',
+      up: 'M36 58C22 46 16 24 24 8C28 2 38 4 35 12C30 26 36 42 50 52Z',
+      call: 'M30 66C14 60 4 44 8 30C10 23 19 24 18 31C18 42 26 51 42 55Z',
+      curl: 'M30 80C14 86 10 104 22 112C30 117 38 110 33 104C27 108 22 102 26 96C30 90 38 90 46 88Z'
+    };
+    var leg = o.leg ? ' transform="rotate(38 84 118)"' : '';
+    var eye = o.sleep ? '<path d="M44 64q6 5 12 0" stroke="' + ink + '" stroke-width="3" fill="none" stroke-linecap="round"/>' : '<circle cx="50" cy="62" r="4.6" fill="' + ink + '"/><circle cx="51.6" cy="60.4" r="1.4" fill="#fff"/>';
+    return (o.cls ? '<g class="' + o.cls + '">' : '') + '<g transform="translate(' + x + ' ' + y + ') scale(' + sx + ' ' + s + ')' + (o.rot ? ' rotate(' + o.rot + ')' : '') + ' translate(-100 -160)">' +
+      '<rect x="98" y="120" width="22" height="40" rx="10" fill="' + c2 + '"/><rect x="134" y="120" width="22" height="40" rx="10" fill="' + c2 + '"/>' +
+      '<path d="M176 92q16 4 13 22" stroke="' + c2 + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="118" cy="98" rx="60" ry="42" fill="' + c + '"/>' +
+      '<rect x="72" y="116" width="24" height="44" rx="11" fill="' + c + '"' + leg + '/><rect x="152" y="116" width="24" height="44" rx="11" fill="' + c + '"/>' +
+      '<path d="' + trunks[o.trunk || 'down'] + '" fill="' + c + '"/>' +
+      '<circle cx="62" cy="70" r="40" fill="' + c + '"/>' +
+      '<ellipse cx="94" cy="72" rx="24" ry="30" fill="' + c2 + '"/><ellipse cx="96" cy="74" rx="14" ry="19" fill="#e9a99a" opacity=".35"/>' +
+      eye + '<circle cx="42" cy="82" r="7" fill="#e9a99a" opacity=".45"/><path d="M52 90q6 4 12 0" stroke="' + ink + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+      (o.bow ? '<circle cx="70" cy="30" r="6" fill="' + o.bow + '"/>' : '') +
       '</g>' + (o.cls ? '</g>' : '');
   }
-
-
   function bunny(x, y, s, o) {
     o = o || {};
     var c = o.c || '#f4eee6', p = '#e9b8ac', ink = o.ink || '#2f2b24', sx = o.flip ? -s : s;
@@ -150,17 +160,17 @@
     open: function () { var c = id('hz'); return svg(W, H, mSky(70, 3) + '<defs><clipPath id="' + c + '"><rect width="' + W + '" height="790"/></clipPath></defs><g clip-path="url(#' + c + ')">' + glow(800, 760, 520, M.moon, .3) + '<circle cx="800" cy="770" r="260" fill="' + M.moon + '"/></g>' + hills(W, H, 790, M.h2, M.h1) + elephant(980, 742, .55, { trunk: 'up', flip: true })); },
     pages: [
       { l: 'full', pos: 'tr', art: function () { return svg(W, H, mSky(40, 11) + crescent(300, 170, 70, M.moon) + hills(W, H, 820, M.h2, M.h1) + elephant(470, 760, 1.25, { flip: true }) + elephant(700, 770, .6, { flip: true, trunk: 'up' })); } },
-      { l: 'split', big: [1], art: function () { return svg(800, 900, sky(800, 900, M.a, M.b) + field(26, 800, 380, 5, M.st) + hills(800, 900, 860, M.h2) + elephant(400, 830, 1.9, { flip: true, trunk: 'up' }) + elephant(404, 568, .78, { flip: true, trunk: 'up' })); } },
-      { l: 'split', flip: true, art: function () { return svg(800, 900, sky(800, 900, M.a, M.b) + crescent(560, 120, 60, M.moon) + field(18, 800, 300, 21, M.st) + hills(800, 900, 860, M.h2) + elephant(400, 830, 1.9, { flip: true, rot: -5 }) + elephant(424, 570, .78, { flip: true, trunk: 'up', rot: 8 })); } },
+      { l: 'split', big: [1], art: function () { return svg(800, 900, sky(800, 900, M.a, M.b) + field(26, 800, 380, 5, M.st) + hills(800, 900, 860, M.h2) + elephant(400, 830, 1.9, { flip: true, trunk: 'up' }) + elephant(470, 592, .78, { flip: true, trunk: 'up' })); } },
+      { l: 'split', flip: true, art: function () { return svg(800, 900, sky(800, 900, M.a, M.b) + crescent(560, 120, 60, M.moon) + field(18, 800, 300, 21, M.st) + hills(800, 900, 860, M.h2) + elephant(400, 830, 1.9, { flip: true, rot: -5 }) + elephant(456, 592, .78, { flip: true, trunk: 'up', rot: 8 })); } },
       { l: 'circle', art: function () { return svg(600, 600, sky(600, 600, M.a, M.b) + field(16, 600, 260, 8, M.st) + hills(600, 600, 560, M.h2) + elephant(220, 540, 1.6, { flip: true, trunk: 'curl' }) + elephant(410, 548, .8) + '<path d="M334 330q8-12 16 0q8-12 16 0q0 14-16 22q-16-8-16-22z" fill="#e9a99a" opacity=".8"/>'); } },
-      { l: 'full', pos: 'tl', mid: [3], art: function () { return svg(W, H, mSky(50, 41) + hills(W, H, 820, M.h2, M.h1) + elephant(1100, 760, 1, { flip: true, trunk: 'call' }) + arcs(1154, 650, 2.2, M.st, 1)); } },
+      { l: 'full', pos: 'tl', mid: [3], art: function () { return svg(W, H, mSky(50, 41) + hills(W, H, 820, M.h2, M.h1) + elephant(1100, 760, 1, { flip: true, trunk: 'call' }) + arcs(1206, 628, 2.2, M.st, 1)); } },
       { l: 'tri', art: function () {
         var b = function (inner) { return svg(400, 400, sky(400, 400, M.a, M.b) + field(10, 400, 200, inner.length, M.st) + hills(400, 400, 380, M.h2) + inner); };
-        return [b(elephant(200, 350, 1.1, { flip: true, trunk: 'call' }) + arcs(254, 236, 1.2, M.st, 1)), b(elephant(200, 300, 1.1, { flip: true, trunk: 'up' }) + '<ellipse cx="200" cy="362" rx="70" ry="8" fill="#000" opacity=".2"/>'), b(elephant(200, 350, 1.1, { flip: true, trunk: 'up', leg: true, rot: -4 }))];
+        return [b(elephant(200, 350, 1.1, { flip: true, trunk: 'call' }) + arcs(306, 207, 1.2, M.st, 1)), b(elephant(200, 300, 1.1, { flip: true, trunk: 'up' }) + '<ellipse cx="200" cy="362" rx="70" ry="8" fill="#000" opacity=".2"/>'), b(elephant(200, 350, 1.1, { flip: true, trunk: 'up', leg: true, rot: -4 }))];
       } },
       { l: 'type', art: function () { return svg(900, 260, star(150, 130, 14, M.st) + star(450, 130, 34, M.st) + glow(760, 130, 130, M.moon, .5) + star(760, 130, 60, M.moon, 'tw2'), 'xMidYMid meet'); } },
       { l: 'type', big: [3], art: function () { return svg(1200, 300, line('M60 60C320 40 520 260 800 200S1080 120 1140 240', M.st, 4, '2 14') + face(1120, 230, 46, M.moon, M.a), 'xMidYMid meet'); } },
-      { l: 'split', mid: [1], art: function () { return svg(800, 900, sky(800, 900, M.a, M.b) + field(14, 800, 320, 77, M.st) + hills(800, 900, 860, M.h2) + elephant(480, 820, 1.7, { trunk: 'up' }) + face(404, 630, 32, M.moon, M.a)); } },
+      { l: 'split', mid: [1], art: function () { return svg(800, 900, sky(800, 900, M.a, M.b) + field(14, 800, 320, 77, M.st) + hills(800, 900, 860, M.h2) + elephant(480, 820, 1.7, { trunk: 'up' }) + face(361, 512, 40, M.moon, M.a)); } },
       { l: 'full', pos: 'bl', art: function () {
         var ring = ''; for (var i = 0; i < 10; i++) { var a = i / 10 * Math.PI * 2; ring += star(1060 + Math.cos(a) * 250, 520 + Math.sin(a) * 170, 12 + (i % 3) * 8, i % 2 ? M.moon : M.st); }
         return svg(W, H, sky(W, H, M.a, M.b) + field(90, W, H * .7, 17, M.st, .7) + moon(1380, 290, 140, M.moon) + hills(W, H, 840, M.h2) + elephant(1060, 790, 1, { trunk: 'up', flip: true }) + ring);
@@ -191,7 +201,7 @@
       { l: 'full', pos: 't', art: function () { return svg(W, H, aSky(W, H) + field(20, W, 360, 27, A.st) + crescent(260, 580, 220, A.moon) + bunny(250, 390, .9, { flip: true }) + line('M290 360L380 320', '#8a6d4a', 5) + bird(400, 680, 1.3, '#e7a96b') + note(470, 620, 1.1, A.ink) + glow(860, 640, 320, A.moon, .35) + line('M380 320C640 720 980 560 1240 640', A.moon, 7) + face(1250, 640, 26, A.moon, A.ink) + cloud(1220, 470, 360, A.cl) + plane(980, 720, .8, { who: 'teddy', rot: -6 })); } },
       { l: 'type', big: [1, 2], burst: true, art: function () { return svg(1200, 320, cloud(80, 90, 420, A.cl) + cloud(680, 100, 440, A.cl) + plane(600, 170, 1.1, { who: 'teddy', rot: -10 }) + star(260, 60, 18, A.moon) + star(960, 50, 22, A.moon) + star(1100, 220, 14, A.moon), 'xMidYMid meet'); } },
       { l: 'circle', art: function () { return svg(600, 600, aSky(600, 600) + field(12, 600, 600, 61, A.st) + crescent(300, 560, 260, A.moon) + teddy(330, 420, 1.6, { up: true }) + bunny(250, 420, 1.4, {}) + '<path d="M286 230q8-12 16 0q8-12 16 0q0 14-16 22q-16-8-16-22z" fill="#e9a99a" opacity=".85"/>'); } },
-      { l: 'full', pos: 'tr', art: function () { return svg(W, H, aSky(W, H) + field(40, W, H * .6, 71, A.st) + plane(860, 140, .5, { who: 'both', rot: -8 }) + face(560, 300, 34, A.moon, A.ink) + hills(W, H, 840, A.h, '#7a9a9b') + elephant(560, 790, 1, { trunk: 'up', flip: true }) + arcs(612, 682, 1.4, A.cl, 1)); } },
+      { l: 'full', pos: 'tr', art: function () { return svg(W, H, aSky(W, H) + field(40, W, H * .6, 71, A.st) + plane(860, 140, .5, { who: 'both', rot: -8 }) + face(560, 300, 34, A.moon, A.ink) + hills(W, H, 840, A.h, '#7a9a9b') + elephant(560, 790, 1, { trunk: 'up', flip: true }) + arcs(650, 610, 1.4, A.cl, 1)); } },
       { l: 'full', pos: 't', last: true, art: function () { return svg(W, H, aSky(W, H) + field(60, W, H * .8, 83, A.st) + moon(800, 470, 130, A.moon, true, A.ink) + line('M120 720C480 820 900 560 1200 640', A.ink, 3, '4 14') + plane(1240, 630, 1, { who: 'both', rot: -4 }) + bird(1420, 520, 1.2, '#e7a96b', true) + hills(W, H, 880, A.h) + elephant(220, 850, .6, { trunk: 'up', flip: true })); } }
     ]
   };

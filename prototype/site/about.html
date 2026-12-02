@@ -9,20 +9,20 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/proto.css">
 <style>
-  /* Our story, v5: the client's copy only, word for word. A journey: the questions and her story
-     (both in the manner of La Coqueta's About page), the question on dark with the discovery as its own visual (a
-     route that draws itself, from baby products to other industries, space, PCM and sleepwear), the
-     products, then why Nurture & Next exists. Only the opening line is italic. */
-  body[data-page="about"] { --sec: clamp(56px, 6.5vw, 104px); --pink: #9c8076; --sand: #efe6dc; }
+  /* Our story, v7: one connected story, the client's copy word for word. In the manner of MORI's and La Coqueta's
+     About pages: a centred opening with a large quote, the founder's story in her own words on a warm panel beside her
+     photo, then image and text panels that alternate sides. Backgrounds blend into each other (warm white, into night for the discovery, and back), so nothing has a hard edge.
+     The technology scroll story is unchanged. */
+  body[data-page="about"] { --sec: clamp(56px, 6.5vw, 104px); --pink: #b8706a; --pink-l: #c3807a; --sand: #efe6dc; --base: #fffdf9; }
+  body[data-page="about"] main { background: var(--base); }
   .os-g { display: grid; gap: 32px; }
   @media (min-width: 990px) { .os-g { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 0; } }
   @media (max-width: 989px) { .os-g > * { grid-column: 1 / -1 !important; } }
   .os-ph { overflow: hidden; background: #ece4da; }
   .os-ph img { width: 100%; height: 100%; object-fit: cover; scale: 1.04; transition: scale 1.8s cubic-bezier(.2, .7, .2, 1); }
   .rv.is-in .os-ph img, .os-ph.rv.is-in img { scale: 1; }
-  .os-arcs { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; fill: none; stroke: #b59c92; stroke-width: 1; opacity: .35; pointer-events: none; }
-  .os-sand { position: relative; overflow: hidden; background: var(--sand); }
-  .os-sand > .wrap { position: relative; z-index: 1; }
+  .os-k { display: block; font: 500 var(--fs-label)/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--taupe-text); }
+  .os-c { max-width: 920px; margin-inline: auto; text-align: center; }
 
   /* 1. opening: as before */
   .st-hero { position: relative; display: flex; align-items: flex-end; min-height: min(84vh, 640px); overflow: hidden; color: var(--white); background: #6f5546; }
@@ -39,36 +39,47 @@
   @keyframes st-rise { from { opacity: 0; transform: translateY(30px); } }
   @keyframes st-settle { from { transform: scale(1.18); } }
 
-  /* 2 and 3, in the manner of La Coqueta's About page: a white page, a centred serif heading, a large
-     centred serif quote and small centred body text; then a full-width split, words on a warm panel beside
-     a full-bleed photo, small centred text beneath, and a pair of photos side by side. */
-  .lc { background: #fffdf9; }
-  .lc-c { max-width: 920px; margin-inline: auto; text-align: center; }
-  .lc-h { font: 400 clamp(1.625rem, 1.3rem + 1vw, 2.125rem)/1.2 var(--serif); letter-spacing: -.01em; color: #c3807a; }
-  .lc-q { max-width: 22em; margin: clamp(22px, 2.6vw, 32px) auto 0; font: 400 clamp(1.625rem, 1.1rem + 1.75vw, 2.5rem)/1.3 var(--serif); letter-spacing: -.01em; color: #3d3934; }
-  /* two clear accents: the questions in deep charcoal, the answer in a stronger rose-pink, a little bolder */
-  .lc-q { --a1: var(--charcoal); --a2: #b8706a; }
-  .lc-q::before, .lc-q::after { color: var(--a2); font-size: 1.15em; }
-  .lc-a1 { color: var(--a1); font-weight: 500; }
-  .lc-a2 { color: var(--a2); font-weight: 500; white-space: nowrap; }
-  .lc-body { max-width: 44em; margin: clamp(22px, 2.6vw, 32px) auto 0; font-size: var(--fs-body); line-height: 1.75; color: var(--ink-2); }
-  .lc-c .btn { margin-top: clamp(24px, 2.6vw, 32px); }
-  .lc-k { display: block; font: 500 var(--fs-label)/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--taupe-text); }
+  /* 1. brand story: a centred quote, as La Coqueta opens */
+  .os-intro { padding-block: var(--sec) 0; }
+  .os-intro__h { font: 400 clamp(1.625rem, 1.3rem + 1vw, 2.125rem)/1.2 var(--serif); letter-spacing: -.01em; color: var(--pink-l); }
+  .os-intro__q { max-width: 22em; margin: clamp(18px, 2.2vw, 28px) auto 0; font: 500 clamp(1.625rem, 1.1rem + 1.75vw, 2.5rem)/1.3 var(--serif); letter-spacing: -.01em; color: var(--charcoal); }
+  .os-intro__q em { display: block; font-style: normal; color: var(--pink); }
+  /* the questions as La Coqueta's big centred quote: one per line, quote marks around the whole, the answer in pink */
+  .lcq { max-width: 24em; margin: clamp(20px, 2.4vw, 32px) auto 0; font: 400 clamp(1.75rem, 1.15rem + 1.9vw, 2.75rem)/1.25 var(--serif); letter-spacing: -.01em; color: var(--charcoal); }
+  .lcq p:first-child::before { content: "“"; } .lcq p:nth-child(3)::after { content: "”"; }
+  .lcq__a { margin-top: .35em; color: var(--pink); }
+  .os-body { max-width: 40em; margin: clamp(20px, 2.4vw, 30px) auto 0; font-size: var(--fs-lead); line-height: 1.75; color: var(--ink-2); }
 
-  .lc-split { display: grid; gap: 14px; }
-  @media (min-width: 750px) { .lc-split { grid-template-columns: 1fr 1fr; min-height: min(48vw, 690px); } }
-  .lc-split__panel { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6vw, 96px) clamp(20px, 6vw, 104px); background: var(--sand); }
-  .lc-split__q { max-width: 12em; margin-top: 18px; font: 400 clamp(1.75rem, 1.15rem + 1.9vw, 2.75rem)/1.25 var(--serif); letter-spacing: -.01em; color: #3d3934; }
-  .lc-split__ph { position: relative; min-height: 300px; overflow: hidden; background: #ece4da; }
-  .lc-split__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-  @media (max-width: 749px) { .lc-split__ph { order: -1; aspect-ratio: 5 / 4; min-height: 0; } }
+  /* 2. the founder story: her words on a warm panel beside her photo, like MORI's founder panel */
+  .os-split { display: grid; max-width: 1240px; margin-inline: auto; }
+  /* the founder panels, as La Coqueta's: full width, edge to edge, words on the warm panel, the photo full-bleed */
+  .os-founder .os-split { max-width: none; gap: 14px; }
+  @media (min-width: 900px) { .os-founder .os-split { min-height: min(48vw, 690px); } }
+  .os-founder .os-split__txt { padding: clamp(40px, 6vw, 96px) clamp(20px, 6vw, 104px); }
+  .os-founder .os-split__h { max-width: 12em; font-size: clamp(1.75rem, 1.15rem + 1.9vw, 2.75rem); line-height: 1.25; }
+  @media (max-width: 899px) { .os-founder .os-split { margin-inline: 0; } }
+  @media (min-width: 900px) { .os-split { grid-template-columns: 1fr 1fr; } .os-split--rev > .os-split__ph { order: -1; } }
+  .os-split__txt { display: flex; flex-direction: column; justify-content: center; padding: clamp(36px, 5.5vw, 88px) clamp(22px, 5vw, 80px); background: var(--sand); }
+  .os-split__h { margin-top: 14px; max-width: 15em; font: 400 var(--fs-h2)/1.2 var(--serif); letter-spacing: -.01em; color: var(--charcoal); }
+  .os-split__txt p { margin-top: 18px; max-width: 32em; font: 400 clamp(1.0625rem, 1rem + .25vw, 1.1875rem)/1.7 var(--serif); color: #45403a; }
+  .os-split__txt h2 + p { margin-top: clamp(22px, 2.4vw, 30px); }
+  .os-split__txt p em { font-style: normal; color: var(--pink); }
+  .os-split--next { margin-top: 14px; }
+  .os-founder, .os-vision { padding-block: var(--sec); }
+  .os-founder .os-split--next { margin-top: 14px; }
+  .os-founder + .os-turn { margin-top: calc(var(--sec) * -.4); }
+  .os-split--next .os-split__txt p:first-child { margin-top: 0; }
+  .os-split__ph { position: relative; min-height: 340px; }
+  .os-split__ph img { position: absolute; inset: 0; }
+  @media (max-width: 899px) { .os-split__ph { order: -1; aspect-ratio: 5 / 4; min-height: 0; } .os-split { margin-inline: var(--gutter); } }
 
-  /* 4. the turn: one line, not another big statement */
-  .os-same { margin-top: clamp(48px, 6vw, 80px); text-align: center; }
-  .os-same em { display: block; font: 400 var(--fs-h2)/1.2 var(--serif); font-style: normal; letter-spacing: -.015em; color: #b8706a; }
+  /* 3. the question that started it all: a large centred statement, then her question, fading into night */
+  .os-turn { padding-bottom: calc(var(--sec) + 120px); background: linear-gradient(var(--base) 0, var(--base) calc(100% - 230px), #ece6de calc(100% - 175px), #a9a39c calc(100% - 105px), #4b4a4a calc(100% - 40px), var(--charcoal) 100%); }
+  .os-turn__s { max-width: 20em; margin-inline: auto; font: 500 clamp(1.75rem, 1.15rem + 1.9vw, 2.75rem)/1.25 var(--serif); letter-spacing: -.015em; color: var(--charcoal); }
+  .os-turn__s em { display: block; font-style: normal; color: var(--pink); }
 
   /* 5. the discovery, its own visual: night, a window and a route that draws itself as you read */
-  .os-disc { position: relative; padding-block: var(--sec) calc(var(--sec) * .6); background: var(--charcoal); color: var(--cream); }
+  .os-disc { position: relative; padding-block: clamp(8px, 2vw, 24px) 0; background: var(--charcoal); color: var(--cream); }
   .os-disc::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
     background-image: radial-gradient(1px 1px at 8% 12%, #f8f2eb 99%, transparent), radial-gradient(1px 1px at 22% 64%, #f8f2eb 99%, transparent), radial-gradient(1.5px 1.5px at 37% 28%, #f8f2eb 99%, transparent), radial-gradient(1px 1px at 51% 83%, #f8f2eb 99%, transparent), radial-gradient(1px 1px at 63% 9%, #f8f2eb 99%, transparent), radial-gradient(1.5px 1.5px at 74% 47%, #e0c16e 99%, transparent), radial-gradient(1px 1px at 86% 71%, #f8f2eb 99%, transparent), radial-gradient(1px 1px at 93% 22%, #f8f2eb 99%, transparent), radial-gradient(1px 1px at 15% 92%, #f8f2eb 99%, transparent), radial-gradient(1px 1px at 44% 52%, #f8f2eb 99%, transparent);
     background-size: 520px 520px; }
@@ -124,38 +135,44 @@
   .os-step .tlink { align-self: flex-start; margin-top: 24px; color: var(--cream); }
   .os-step .tlink svg { width: 14px; height: 14px; }
 
-  /* 6. what it became: the line, then the products */
-  .os-shop__txt { grid-column: 1 / 5; align-self: center; }
-  .os-shop__cards { grid-column: 6 / 13; }
-  .os-shop__h { margin-top: 0; max-width: 12em; font: 400 var(--fs-h1)/1.1 var(--serif); letter-spacing: -.02em; color: var(--olive); }
-  .os-shop__txt p { margin-top: 18px; max-width: 28em; font-size: var(--fs-lead); line-height: 1.7; color: var(--ink-2); }
-  .os-shop__txt .btn { margin-top: 28px; }
+  /* the night fades back to warm white, and the thread carries on */
+  .os-dawn { height: clamp(180px, 22vw, 280px); background: linear-gradient(var(--charcoal) 0, #4b4a4a 22%, #a9a39c 55%, #ece6de 80%, var(--base) 100%); }
 
-  /* 7. why we exist: the purpose, then the belief on a photo of a little moment (it answers the
-     opening line), then the approach as three short principles and one way on */
-  .os-why { text-align: center; }
-  .os-why__h { max-width: 14em; margin-inline: auto; font: 400 var(--fs-h1)/1.1 var(--serif); letter-spacing: -.02em; color: var(--olive); }
-  .os-lbl { display: block; font: 500 var(--fs-label)/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--taupe-text); }
-  .os-why .os-lbl { margin-top: clamp(28px, 3vw, 40px); }
-  .os-why__purpose { max-width: 26em; margin: 14px auto 0; font: 400 clamp(1.25rem, 1.05rem + .8vw, 1.75rem)/1.45 var(--serif); letter-spacing: -.01em; color: var(--olive); }
-  .os-belief { position: relative; display: flex; align-items: flex-end; min-height: min(78vh, 620px); overflow: hidden; color: var(--white); background: #6f5546; }
-  .os-belief__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
-  .os-belief::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(86, 60, 44, .86), rgba(86, 60, 44, .45) 60%, rgba(86, 60, 44, .15)); }
-  @media (min-width: 990px) { .os-belief { align-items: center; min-height: min(80vh, 720px); } .os-belief__bg { object-position: 70% 50%; } .os-belief::after { background: linear-gradient(90deg, rgba(86, 60, 44, .8), rgba(86, 60, 44, .6) 40%, rgba(86, 60, 44, .18) 64%, rgba(86, 60, 44, 0) 82%); } }
-  .os-belief .st-hero__arcs { z-index: 1; }
-  .os-belief__b { position: relative; z-index: 2; display: flex; flex-direction: column; padding-block: 56px; }
-  .os-belief .os-lbl { color: rgba(248, 242, 235, .82); }
-  .os-belief__s { max-width: 13em; margin-top: 18px; font: 500 clamp(2rem, 1.1rem + 3.4vw, 4.25rem)/1.02 var(--serif); letter-spacing: -.015em; text-shadow: 0 2px 24px rgba(40, 25, 15, .25); }
-  .os-belief__s span { display: block; text-transform: uppercase; }
-  .os-belief__s em { display: block; margin-top: .16em; font: 400 clamp(1.75rem, 1rem + 2.8vw, 3.625rem)/1.06 var(--serif); font-style: normal; letter-spacing: -.025em; color: #dcc3b8; }
-  .os-appr { text-align: center; }
-  .os-appr__list { display: grid; gap: 34px; max-width: 1080px; margin: clamp(26px, 3vw, 40px) auto 0; text-align: left; }
-  @media (min-width: 750px) { .os-appr__list { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
-  .os-appr__list li { padding-top: 22px; border-top: 1px solid rgba(181, 156, 146, .55); }
-  .os-appr__list i { display: block; font: 400 1.0625rem/1 var(--serif); font-style: normal; color: var(--taupe-text); }
-  .os-appr__list b { display: block; margin-top: 16px; font: 400 var(--fs-h3)/1.25 var(--serif); color: var(--olive); }
-  .os-appr__list p { margin-top: 8px; max-width: 24em; font-size: var(--fs-body); line-height: 1.65; color: var(--ink-2); }
-  .os-appr .btn { margin-top: clamp(40px, 5vw, 60px); }
+  /* 5. from an idea to a bigger vision: the sleepsuit from the last stop, now beside the story of AeroCool */
+  .os-vision .os-split__txt { background: #f1ebe3; }
+  .os-vision .os-split__ph img { object-position: 50% 40%; }
+
+  /* 5 and 6, as La Coqueta ends: a full-width split, small centred text, the products, a dark split to close */
+  .os-end { padding-top: clamp(8px, 2vw, 24px); }
+  .lc-end { display: grid; gap: 14px; }
+  @media (min-width: 750px) { .lc-end { grid-template-columns: 1fr 1fr; min-height: min(48vw, 690px); } }
+  .lc-end__panel { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6vw, 96px) clamp(20px, 6vw, 104px); background: var(--sand); }
+  .lc-end__q { max-width: 11em; font: 400 clamp(2rem, 1.3rem + 2.2vw, 3.25rem)/1.15 var(--serif); letter-spacing: -.015em; color: #3d3934; }
+  .lc-end__panel p { max-width: 24em; margin-top: clamp(18px, 2vw, 26px); font: 400 clamp(1.125rem, 1.02rem + .45vw, 1.375rem)/1.55 var(--serif); color: #5a544d; }
+  .lc-end__turn { padding-top: clamp(16px, 1.8vw, 22px); border-top: 1px solid rgba(181, 156, 146, .5); color: var(--pink) !important; }
+  .lc-end__ph { position: relative; min-height: 320px; }
+  .lc-end__ph img { position: absolute; inset: 0; object-position: 50% 40%; }
+  @media (max-width: 749px) { .lc-end__ph { order: -1; aspect-ratio: 5 / 4; min-height: 0; } }
+  .lc-end__body { max-width: 44em; margin: clamp(32px, 4vw, 52px) auto 0; font-size: var(--fs-body); line-height: 1.8; color: var(--ink-2); }
+  .lc-end__body strong { font: 500 1.15em/1 var(--serif); color: var(--pink); }
+  .os-end .os-c .btn { margin-top: clamp(22px, 2.6vw, 30px); }
+  .os-end .os-cards { margin-top: clamp(36px, 4.5vw, 56px); }
+  .lc-close { display: grid; margin-top: clamp(48px, 6vw, 88px); background: var(--charcoal); color: var(--cream); }
+  @media (min-width: 750px) { .lc-close { grid-template-columns: 1fr 1fr; min-height: min(42vw, 560px); } }
+  .lc-close__ph { position: relative; min-height: 300px; background: #3a3a3c; }
+  .lc-close__ph img { position: absolute; inset: 0; }
+  @media (max-width: 749px) { .lc-close__ph { aspect-ratio: 5 / 4; min-height: 0; } }
+  .lc-close__panel { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(40px, 6vw, 96px) clamp(20px, 6vw, 96px); }
+  .lc-close__panel p { max-width: 22em; font: 400 clamp(1.375rem, 1.1rem + 1vw, 2rem)/1.35 var(--serif); letter-spacing: -.01em; color: var(--cream); }
+  .lc-close__panel .btn { margin-top: clamp(24px, 3vw, 36px); }
+  /* 6. purpose, belief and the products, to end on shopping */
+  .os-why__h { font: 400 var(--fs-h2)/1.2 var(--serif); letter-spacing: -.01em; color: var(--charcoal); }
+  .os-why__row { max-width: 36rem; margin: clamp(22px, 2.6vw, 32px) auto 0; }
+  .os-why__row p { margin-top: 10px; font: 400 var(--fs-h3)/1.45 var(--serif); color: #3d3934; }
+  .os-why__row em { font-style: normal; color: var(--pink); }
+  .os-next .os-body { margin-top: clamp(26px, 3vw, 36px); }
+  .os-next .btn { margin-top: clamp(24px, 2.6vw, 32px); }
+  .os-cards { margin-top: clamp(40px, 5vw, 64px); }
 
   @media (prefers-reduced-motion: reduce) {
     .st-hero__bg, .st-hero h1 .l1, .st-hero h1 em, .os-win__ring, .os-core, .os-flow path { animation: none; }
@@ -165,7 +182,7 @@
 </head>
 <body data-page="about">
 <main>
-  <!-- 1. Opening -->
+  <!-- 1. Brand story -->
   <section class="st-hero" data-build="native" data-build-label="Stiletto Image hero: full-width photo, warm tint on the left, heading in two styles (capitals, then large italic). Thin circle lines: small CSS" data-note="1">
     <img class="st-hero__bg" src="assets/img/topdown-wide.webp" alt="A parent holding their baby on their lap" fetchpriority="high">
     <svg class="st-hero__arcs" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="40" cy="150" r="340"/><circle cx="1500" cy="980" r="420"/></svg>
@@ -173,39 +190,50 @@
       <h1><span class="l1">Parenting has enough guesswork.</span> <em>We’re here to rethink the little things.</em></h1>
     </div>
   </section>
-
-  <!-- 2. The first question, as La Coqueta's opening: heading, a large quote, a paragraph -->
-  <section class="sec lc" data-build="native" data-build-label="Rich text, centred: heading, the questions as a large quote, the paragraph and Shop now" data-note="2">
-    <div class="wrap lc-c rv">
-      <h2 class="lc-h">Parenting comes with a hundred little questions.</h2>
-      <p class="lc-q"><span class="lc-a1">What should they wear? Will they be comfortable? Is there an easier way?</span> <span class="lc-a2">We’ve asked them too.</span></p>
-      <p class="lc-body">At Nurture &amp; Next, we believe some of the best ideas begin with questions we find ourselves asking every day. And sometimes, finding an answer means looking at things a little differently.</p>
-      <a class="btn" href="collection.html">Shop now</a>
+  <section class="os-intro" data-build="native" data-build-label="Rich text, centred, as La Coqueta opens: the heading, the questions as one large quote, then one line" data-note="2">
+    <div class="wrap os-c rv">
+      <h2 class="os-intro__h">Parenthood comes with a hundred little questions.</h2>
+      <blockquote class="lcq">
+        <p>What should they wear?</p>
+        <p>Will they be comfortable?</p>
+        <p>Is there an easier way?</p>
+        <p class="lcq__a">We’ve asked them too.</p>
+      </blockquote>
+      <p class="os-body">At Nurture &amp; Next, we believe the answers can come from looking at everyday things a little differently.</p>
     </div>
   </section>
 
-  <!-- 3. The story behind Nurture & Next, as La Coqueta's split: words on a warm panel, her photo beside; then the paragraph, a pair of photos + 4. the turn -->
-  <section class="lc" id="where-it-started" style="padding-bottom:var(--sec)" data-build="native" data-build-label="Image with text, full width (text on a sand panel, photo full-bleed); rich text, centred; two images side by side" data-note="3">
-    <div class="lc-split rv">
-      <div class="lc-split__panel">
-        <span class="lc-k">The story behind <span style="white-space:nowrap">Nurture &amp; Next</span></span>
-        <h2 class="lc-split__q">A little boy. A big life change. And a whole lot of questions.</h2>
+  <!-- 2. The founder story -->
+  <section class="os-founder" id="where-it-started" data-build="native" data-build-label="Two image-with-text panels, alternating sides: her story on sand panels beside two photos (photos first on phones)" data-note="3">
+    <div class="os-split rv">
+      <div class="os-split__txt">
+        <span class="os-k">Where it started</span>
+        <h2 class="os-split__h">A little boy. A big life change. And a whole lot of questions.</h2>
+        <p>Before motherhood, my world revolved around my career as a full-time consultant. Then came Taksh. And almost simultaneously, a move to Dubai. Life, as I knew it, turned upside down.</p>
       </div>
-      <div class="lc-split__ph" data-build="todo" data-build-label="Her own photo with her son, if she is happy to share it" data-build-pos="tr"><img src="assets/img/mum-hug.webp" alt="A mother holding her sleepy little boy" loading="lazy"></div>
+      <div class="os-ph os-split__ph" data-build="todo" data-build-label="Her own photo with Taksh, if she is happy to share it" data-build-pos="tr"><img src="assets/img/mum-hug.webp" alt="A mother holding her sleepy little boy" loading="lazy" style="object-position:50% 30%"></div>
     </div>
-    <div class="wrap lc-c rv">
-      <p class="lc-body">One question led to another. Sleep, routines, comfort, milestones, everyday struggles. The questions never really stopped. And the parenting WhatsApp groups? They were full of them. Different families. Different children.</p>
-    </div>
-    <div class="wrap os-same rv" data-note="4">
-      <p><em>The same questions, again and again.</em></p>
+    <div class="os-split os-split--rev os-split--next rv">
+      <div class="os-split__txt">
+        <p>I loved being a mother, but I also loved my career and building something of my own. I didn’t want to give up either, <em>and I didn’t want to miss the little moments of my son’s childhood.</em> So, like every parent, I found myself figuring things out: sleep, routines, comfort, milestones. The questions never stopped, and the parenting WhatsApp groups were full of them.</p>
+      </div>
+      <div class="os-ph os-split__ph" data-build="todo" data-build-label="A second photo of her and Taksh, everyday life" data-build-pos="tr"><img src="assets/img/hero-reading.webp" alt="A mother reading with her little one at bedtime" loading="lazy" style="object-position:45% 40%"></div>
     </div>
   </section>
 
-  <!-- 5. The discovery: the question, then looking in unexpected places -->
+  <!-- 3. The question that started it all: fades into the night of the discovery -->
+  <section class="os-turn" data-build="native" data-build-label="Rich text, centred: a large statement in two accents and one paragraph. The section background fades into the next (small CSS)" data-note="4">
+    <div class="wrap os-c rv" style="padding-top:clamp(20px, 3vw, 40px)">
+      <p class="os-turn__s"><em>The same questions, again and again.</em></p>
+      <p class="os-body">I began wondering: what if everyday parenting didn’t have to involve so much guesswork? What if we could find better answers to the little challenges parents face every day?</p>
+    </div>
+  </section>
+
+  <!-- 4. The unexpected discovery: the technology scroll story, as before -->
   <section class="os-disc" id="unexpected-places" data-build="custom" data-build-label="Custom section: a scroll story on dark. The window and route stay in place while five short stops scroll past; the route fills to each stop and the picture in the window changes" data-note="5">
     <div class="wrap">
       <div class="os-disc__top rv">
-        <h2 class="os-disc__q">What if everyday parenting didn’t have to involve <em>so much guesswork?</em></h2>
+        <h2 class="os-disc__q">The unexpected <em>discovery</em></h2>
       </div>
       <div class="os-disc__body" data-f="disc">
         <div class="os-stage" aria-hidden="true">
@@ -225,62 +253,49 @@
             </div>
           </div>
           <ol class="os-route" data-f="route">
-            <li class="is-on"><i></i><span>Baby products</span></li>
-            <li><i></i><span>Other industries</span></li>
-            <li><i></i><span>Space</span></li>
-            <li><i></i><span>PCM</span></li>
-            <li><i></i><span>Sleepwear</span></li>
+            <li class="is-on"><i></i></li>
+            <li><i></i></li>
+            <li><i></i></li>
+            <li><i></i></li>
+            <li><i></i></li>
           </ol>
         </div>
         <div class="os-steps">
-          <div class="os-step is-on"><span class="os-step__k">Not where you’d expect</span><p>We started looking for answers, but not necessarily where you’d expect.</p></div>
-          <div class="os-step"><span class="os-step__k">Other industries</span><p>Our search took us beyond conventional baby products and into the world of temperature management, exploring how different industries approached the challenge of regulating heat.</p></div>
-          <div class="os-step"><span class="os-step__k">Space</span><p>We even came across applications in space, where managing temperature is critical.</p></div>
-          <div class="os-step"><span class="os-step__k">Phase Change Materials</span><p>That’s when we discovered Phase Change Materials (PCM)—</p></div>
-          <div class="os-step"><span class="os-step__k">A child’s sleepwear</span><p>and began wondering if something used in such extraordinary environments could make a difference to something as ordinary as a child’s sleepwear.</p></div>
+          <div class="os-step is-on"><p style="margin-top:0">I started looking for answers, but the search took me somewhere I hadn’t expected.</p></div>
+          <div class="os-step"><p style="margin-top:0">Rather than developing just another babywear product, I began exploring how temperature is managed across different industries,</p></div>
+          <div class="os-step"><p style="margin-top:0">including space-related applications where controlling heat is essential.</p></div>
+          <div class="os-step"><p style="margin-top:0">That’s where I discovered Phase Change Materials (PCM), which absorb, store and release heat as temperatures change. It was a fascinating discovery.</p></div>
+          <div class="os-step"><p style="margin-top:0">Could a technology used in such demanding environments be adapted for something as familiar as a child’s sleepwear? That was a possibility I wanted to explore.</p></div>
         </div>
       </div>
     </div>
   </section>
+  <div class="os-dawn" aria-hidden="true"></div>
 
-  <!-- 6. What it became: childhood is happening right now, and the products -->
-  <section class="sec bg-white" data-build="native" data-build-label="Featured collection: heading, paragraph and Shop now on the left; three products (a sleepsuit, a PJ set, grip socks)" data-note="6">
-    <div class="wrap os-g">
-      <div class="os-shop__txt rv">
-        <h2 class="os-shop__h">Because childhood is happening right now.</h2>
-        <p>Our days are filled with little things to figure out. We’d rather help make them easier, so you can spend a little less time worrying about the details and a little more time being there for it all.</p>
-        <a class="btn" href="collection.html">Shop now</a>
+  <!-- 5 and 6. From an idea to a bigger vision, in the manner of La Coqueta's ending: a full-width split (the words on a
+       warm panel, the photo full height), small centred text, the products, then a dark split that closes on shopping -->
+  <section class="os-end" data-build="native" data-build-label="Image with text, full width (words on a sand panel, photo full height); rich text, centred; featured collection; image with text on charcoal with Shop now" data-note="6">
+    <div class="lc-end rv">
+      <div class="lc-end__panel">
+        <h2 class="lc-end__q">That curiosity became AeroCool</h2>
+        <p>Temperature-responsive sleepwear that brings PCM technology into little ones’ everyday lives.</p>
+        <p class="lc-end__turn">But somewhere along the way, the idea grew beyond sleepwear.</p>
       </div>
-      <div class="rail rail--3 os-shop__cards rv" data-cards="sleepsuit-moon, pj-atlas, cloud-hopper"></div>
+      <div class="os-ph lc-end__ph"><img src="assets/img/sleepsuit-moon.webp" alt="The AeroCool sleepsuit in Under One Moon" loading="lazy"></div>
     </div>
-  </section>
-
-  <!-- 7. Why Nurture & Next exists: purpose, belief, approach -->
-  <section class="sec os-sand os-why" data-build="native" data-build-label="Rich text, centred: heading, small label and the purpose" data-note="7">
-    <svg class="os-arcs" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="1300" cy="-40" r="300"/><circle cx="-80" cy="860" r="360"/></svg>
-    <div class="wrap rv">
-      <h2 class="os-why__h">Why Nurture &amp; Next exists</h2>
-      <span class="os-lbl">Our purpose</span>
-      <p class="os-why__purpose">To rethink everyday parenting challenges through thoughtful solutions that combine innovation, practical design and imagination.</p>
+    <div class="wrap os-c rv">
+      <p class="lc-end__body">It became <strong>Nurture &amp; Next</strong>—a modern parenting brand built around real parenting needs, bringing together innovation, practical design and imagination to rethink the products families use every day.</p>
+      <a class="btn" href="collection.html">Discover Nurture &amp; Next</a>
     </div>
-  </section>
-  <section class="os-belief" data-build="native" data-build-label="Stiletto Image hero, as the opening: full-width photo with the warm tint, small label, the belief in two styles (capitals, then taupe-pink). Separate phone crop">
-    <picture><source media="(max-width: 749px)" srcset="assets/img/hero-reading-m.webp"><img class="os-belief__bg" src="assets/img/hero-reading.webp" alt="A mother reading a bedtime story with her little one" loading="lazy"></picture>
-    <svg class="st-hero__arcs" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="1400" cy="140" r="340"/><circle cx="-60" cy="980" r="420"/></svg>
-    <div class="wrap os-belief__b rv">
-      <span class="os-lbl">Our belief</span>
-      <p class="os-belief__s"><span>Less time figuring it all out.</span> <em>More time enjoying the little moments.</em></p>
+    <div class="wrap">
+      <div class="rail rail--3 os-cards rv" data-cards="sleepsuit-hush, pj-atlas, cloud-hopper"></div>
     </div>
-  </section>
-  <section class="sec os-sand os-appr" data-build="native" data-build-label="Multicolumn: three principles (number, title, one line), then one button">
-    <div class="wrap rv">
-      <span class="os-lbl">Our approach</span>
-      <ol class="os-appr__list">
-        <li><i>01</i><b>Curiosity, always.</b><p>We question the everyday and look beyond what already exists.</p></li>
-        <li><i>02</i><b>Innovation with purpose.</b><p>We explore ideas that can make a meaningful difference to families.</p></li>
-        <li><i>03</i><b>Thoughtful by design.</b><p>We turn discoveries into practical products made for real life.</p></li>
-      </ol>
-      <a class="btn" href="index.html">Discover Nurture &amp; Next</a>
+    <div class="lc-close rv">
+      <div class="os-ph lc-close__ph"><img src="assets/img/girl-sleep-lamp.webp" alt="A little girl asleep in her AeroCool PJ set by the lamp" loading="lazy" style="object-position:50% 40%"></div>
+      <div class="lc-close__panel">
+        <p>From AeroCool temperature-responsive sleepwear to thoughtfully designed grip socks for little feet on the move, every product starts with a real need and a reason to make it better.</p>
+        <a class="btn btn--light" href="collection.html">Shop now</a>
+      </div>
     </div>
   </section>
 </main>

@@ -3,3 +3,8 @@
 banners/
 raw/
 README.md
+
+# Only the website prototype is shared: the presentation, its documents and the previous-design screenshots stay in the repository but are not published.
+shell/
+docs/
+before/

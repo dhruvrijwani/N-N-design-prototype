@@ -95,7 +95,7 @@
      A deployed prototype of a real site should never be mistaken for the site. */
   if (!inShell) {
     var seen = false; try { seen = sessionStorage.getItem('proto-notice-ok') === '1'; } catch (e) {}
-    if (!seen) document.body.insertAdjacentHTML('afterbegin', '<div class="proto" role="note"><span>' + esc(window.PROTO_NOTICE || 'Design prototype for review. This is not the live site, and nothing can be bought here.') + '</span><a href="' + SHELL_URL + '">Open the presentation</a><button type="button" data-proto-x aria-label="Dismiss this notice">×</button></div>');
+    if (!seen) document.body.insertAdjacentHTML('afterbegin', '<div class="proto" role="note"><span>' + esc(window.PROTO_NOTICE || 'Design prototype for review. This is not the live site, and nothing can be bought here.') + '</span><button type="button" data-proto-x aria-label="Dismiss this notice">×</button></div>');
   }
 
   window.PROTO = { refresh: refresh };
