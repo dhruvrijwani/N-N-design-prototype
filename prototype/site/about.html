@@ -44,9 +44,13 @@
      a full-bleed photo, small centred text beneath, and a pair of photos side by side. */
   .lc { background: #fffdf9; }
   .lc-c { max-width: 920px; margin-inline: auto; text-align: center; }
-  .lc-h { font: 400 clamp(1.625rem, 1.3rem + 1vw, 2.125rem)/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink); }
+  .lc-h { font: 400 clamp(1.625rem, 1.3rem + 1vw, 2.125rem)/1.2 var(--serif); letter-spacing: -.01em; color: #c3807a; }
   .lc-q { max-width: 22em; margin: clamp(22px, 2.6vw, 32px) auto 0; font: 400 clamp(1.625rem, 1.1rem + 1.75vw, 2.5rem)/1.3 var(--serif); letter-spacing: -.01em; color: #3d3934; }
-  .lc-q::before { content: "“"; } .lc-q::after { content: "”"; }
+  /* two clear accents: the questions in deep charcoal, the answer in a stronger rose-pink, a little bolder */
+  .lc-q { --a1: var(--charcoal); --a2: #b8706a; }
+  .lc-q::before, .lc-q::after { color: var(--a2); font-size: 1.15em; }
+  .lc-a1 { color: var(--a1); font-weight: 500; }
+  .lc-a2 { color: var(--a2); font-weight: 500; white-space: nowrap; }
   .lc-body { max-width: 44em; margin: clamp(22px, 2.6vw, 32px) auto 0; font-size: var(--fs-body); line-height: 1.75; color: var(--ink-2); }
   .lc-c .btn { margin-top: clamp(24px, 2.6vw, 32px); }
   .lc-k { display: block; font: 500 var(--fs-label)/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--taupe-text); }
@@ -59,14 +63,9 @@
   .lc-split__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   @media (max-width: 749px) { .lc-split__ph { order: -1; aspect-ratio: 5 / 4; min-height: 0; } }
 
-  .lc-pair { display: grid; gap: 14px; margin-top: clamp(40px, 5vw, 64px); padding-inline: clamp(16px, 2.8vw, 40px); }
-  @media (min-width: 750px) { .lc-pair { grid-template-columns: 1fr 1fr; } }
-  .lc-pair .os-ph { aspect-ratio: 7 / 6; }
-
   /* 4. the turn: one line, not another big statement */
   .os-same { margin-top: clamp(48px, 6vw, 80px); text-align: center; }
-  .os-same span { display: block; font: 500 var(--fs-label)/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--taupe-text); }
-  .os-same em { display: block; margin-top: 12px; font: 400 var(--fs-h2)/1.2 var(--serif); font-style: normal; letter-spacing: -.015em; color: var(--olive); }
+  .os-same em { display: block; font: 400 var(--fs-h2)/1.2 var(--serif); font-style: normal; letter-spacing: -.015em; color: #b8706a; }
 
   /* 5. the discovery, its own visual: night, a window and a route that draws itself as you read */
   .os-disc { position: relative; padding-block: var(--sec) calc(var(--sec) * .6); background: var(--charcoal); color: var(--cream); }
@@ -179,7 +178,7 @@
   <section class="sec lc" data-build="native" data-build-label="Rich text, centred: heading, the questions as a large quote, the paragraph and Shop now" data-note="2">
     <div class="wrap lc-c rv">
       <h2 class="lc-h">Parenting comes with a hundred little questions.</h2>
-      <p class="lc-q">What should they wear? Will they be comfortable? Is there an easier way? We’ve asked them too.</p>
+      <p class="lc-q"><span class="lc-a1">What should they wear? Will they be comfortable? Is there an easier way?</span> <span class="lc-a2">We’ve asked them too.</span></p>
       <p class="lc-body">At Nurture &amp; Next, we believe some of the best ideas begin with questions we find ourselves asking every day. And sometimes, finding an answer means looking at things a little differently.</p>
       <a class="btn" href="collection.html">Shop now</a>
     </div>
@@ -195,14 +194,10 @@
       <div class="lc-split__ph" data-build="todo" data-build-label="Her own photo with her son, if she is happy to share it" data-build-pos="tr"><img src="assets/img/mum-hug.webp" alt="A mother holding her sleepy little boy" loading="lazy"></div>
     </div>
     <div class="wrap lc-c rv">
-      <p class="lc-body">One question led to another. Sleep, routines, comfort, milestones, everyday struggles. The questions never really stopped. And the parenting WhatsApp groups? They were full of them.</p>
-    </div>
-    <div class="lc-pair rv" aria-hidden="true">
-      <div class="os-ph"><img src="assets/img/smile-baby.webp" alt="" loading="lazy" style="object-position:50% 40%"></div>
-      <div class="os-ph"><img src="assets/img/baby-elephant.webp" alt="" loading="lazy" style="object-position:50% 45%"></div>
+      <p class="lc-body">One question led to another. Sleep, routines, comfort, milestones, everyday struggles. The questions never really stopped. And the parenting WhatsApp groups? They were full of them. Different families. Different children.</p>
     </div>
     <div class="wrap os-same rv" data-note="4">
-      <p><span>Different families. Different children.</span> <em>The same questions, again and again.</em></p>
+      <p><em>The same questions, again and again.</em></p>
     </div>
   </section>
 

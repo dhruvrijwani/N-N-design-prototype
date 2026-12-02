@@ -24,8 +24,13 @@
   @media (max-width: 600px) { .sb { grid-template-columns: 1fr auto; } .sb__t { display: none; } }
 
   /* a page */
-  .sp { position: relative; display: grid; min-height: calc(100svh - var(--header-h) - var(--sbh)); overflow: hidden; color: var(--fg); }
+  .sp { position: relative; display: grid; min-height: calc(100svh - var(--header-h) - var(--sbh)); color: var(--fg); }
   .sp__art svg { display: block; width: 100%; height: 100%; }
+  /* one long picture: nothing is cut at a page's top or bottom, or in the middle of a spread; drawings
+     run on into the next page. Only the screen's own sides trim them. The round vignettes stay round. */
+  .sp__art svg { overflow: visible; }
+  [data-f="book"] { overflow-x: clip; }
+  .sp__txt { z-index: 2; }
 
   /* one long page: a single sky runs behind the whole story and blends from page to page
      (painted by the script below), so pages have no edges. Each picture keeps only its
