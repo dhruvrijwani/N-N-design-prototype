@@ -101,24 +101,17 @@
 </main>
 <script src="assets/logos.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/books.js"></script>
 <script>
 (function () {
-  // amazon: true marks books shown as available (illustrative until the client confirms which are live)
-  var BOOKS = {
-    a: [['All Aboard!', 'A snowy train ride with a confused penguin and surprises at every stop.', true], ['Who’s Hiding?', 'Someone is hiding at the animal clinic, and Lumi is on the case.', true],
-        ['The Living Sandcastle', 'A beach day turns magical when a sandcastle comes to life.'], ['The Sea of Surprises', 'Lumi sails a night sea to help a little friend find home.'],
-        ['Knock, Knock!', 'Three mysterious doors in the desert, and a surprise behind each.'], ['The Balloon Tree', 'A tree that grows balloons, and every one holds a surprise.']],
-    b: [['Mama Always Comes Back', 'A gentle story for goodbyes and time apart.'], ['The Pause Button', 'For the big feelings that arrive when screen time ends.'],
-        ['Bye-Bye Pacifier', 'Saying goodbye to a familiar comfort, one small step at a time.'], ['One Tiny Taste', 'Trying new food, made into a little adventure.'],
-        ['When Hands Feel Mad', 'Understanding anger, and gentler ways to show it.']]
-  };
-  var n = 0;
-  ['a', 'b'].forEach(function (k) {
-    document.querySelector('[data-books="' + k + '"]').innerHTML = BOOKS[k].map(function (b) {
-      n++;
-      var slug = b[0].toLowerCase().replace(/^the /, '').replace(/’/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      return '<article class="book rv is-in" id="' + slug + '"><div class="book__img"><img src="assets/img/books/book-' + (n < 10 ? '0' : '') + n + '.webp" alt="Cover of ' + b[0] + '" loading="lazy"></div><h3 class="t-h3">' + b[0] + '</h3><p>' + b[1] + '</p>' +
-        (b[2] ? '<a class="btn btn--sm ' + (k === 'a' ? 'btn--glow' : 'btn--night') + '" href="#" data-fake="Prototype: opens this book on Amazon." data-build="todo" data-build-label="Amazon link for this book" data-build-pos="br">Buy on Amazon</a>' : '<span class="soon">Coming soon</span>') + '</article>';
+  // the books come from assets/books.js (shared with Lumi’s page). A book with an amazon link shows
+  // Buy on Amazon; the others, Coming soon. Links are placeholders until the client sends them.
+  var B = window.NN_BOOKS;
+  [['a', B.wonder], ['b', B.lessons]].forEach(function (s) {
+    var k = s[0];
+    document.querySelector('[data-books="' + k + '"]').innerHTML = s[1].books.map(function (b) {
+      return '<article class="book rv is-in" id="' + b.slug + '"><div class="book__img"><img src="' + B.cover(b) + '" alt="Cover of ' + b.title + '" loading="lazy"></div><h3 class="t-h3">' + b.title + '</h3><p>' + b.line + '</p>' +
+        (b.amazon ? '<a class="btn btn--sm ' + (k === 'a' ? 'btn--glow' : 'btn--night') + '" href="' + b.amazon + '" data-fake="Prototype: opens this book on Amazon." data-build="todo" data-build-label="Amazon link for this book" data-build-pos="br">Buy on Amazon</a>' : '<span class="soon">Coming soon</span>') + '</article>';
     }).join('');
   });
   if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); }

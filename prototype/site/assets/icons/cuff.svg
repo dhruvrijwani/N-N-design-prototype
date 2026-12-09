@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Fold-over cuffs: a ribbed cuff whose stitched mitten flap folds over to cover little hands -->
+  <circle cx="24" cy="26" r="17" style="fill:var(--nn-icon-tint,#f2e6cc)" stroke="none"/>
+  <path d="M14.5 6.5 15.5 21M31.5 6.5 30.5 21" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <rect x="15" y="21" width="16" height="5" rx="1.2" stroke="none" style="fill:var(--nn-icon-accent,#e0c16e)"/>
+  <path d="M18.5 21.8v3.4M21.5 21.8v3.4M24.5 21.8v3.4M27.5 21.8v3.4" stroke-width="1" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <rect x="15" y="21" width="16" height="5" rx="1.2" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <path d="M15.5 26h15v4.5a7.5 7.5 0 0 1-15 0Z" style="stroke:var(--nn-icon-ink,#262729);fill:var(--nn-icon-bg,#ffffff)"/>
+  <path d="M18.5 29.8a4.5 4.5 0 0 0 9 0" stroke-width="1" stroke-dasharray="1.2 2.2" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <path d="M35.5 34c3-2.6 3.2-7.2.3-10m0 0 .3 3.3m-.3-3.3-3.3.4" style="stroke:var(--nn-icon-accent,#e0c16e)"/>
+</svg>

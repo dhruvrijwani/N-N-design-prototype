@@ -2,3 +2,6 @@
 *.pdf
 *.fig
 stiletto-shopify-theme-*.zip
+
+# exports meant to be shared: the Our story PDFs
+!prototype/exports/*.pdf

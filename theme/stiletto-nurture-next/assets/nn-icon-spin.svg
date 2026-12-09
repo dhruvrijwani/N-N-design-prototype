@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Spin: Lumi's wheel of six adventures, turning -->
+  <circle cx="24" cy="25" r="17" style="fill:var(--nn-icon-tint,#f2e6cc)" stroke="none"/>
+  <path d="M22 25V12a13 13 0 0 1 11.26 6.5Z" stroke="none" opacity=".55" style="fill:var(--nn-icon-accent,#e0c16e)"/>
+  <path d="M22 25v13a13 13 0 0 1-11.26-6.5Z" stroke="none" opacity=".55" style="fill:var(--nn-icon-accent,#e0c16e)"/>
+  <circle cx="22" cy="25" r="13" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <path d="M22 12v26M10.74 18.5l22.52 13M10.74 31.5l22.52-13" stroke-width="1.2" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <circle cx="22" cy="25" r="2.6" style="stroke:var(--nn-icon-ink,#262729);fill:var(--nn-icon-accent,#e0c16e)"/>
+  <path d="M30 6.8a19 19 0 0 1 10.6 9.6m0 0-3.6-.9m3.6.9 .9-3.6" style="stroke:var(--nn-icon-accent,#e0c16e)"/>
+</svg>

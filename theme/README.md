@@ -8,6 +8,8 @@
 - `sections/nn-bundle-cards.liquid`: the "Build their bedtime" bundle cards (reads `custom.includes` metafield, list of single line text).
 - `sections/nn-delivery-table.liquid`: the delivery-by-region table, prefilled with the UAE/GCC rates.
 - `shopify theme check`: no offenses in the two new sections or the settings. The 39 files it flags are Stiletto's own, unchanged.
+- `snippets/nn-icon.liquid` and `assets/nn-icon-*.svg`: the brand icon set. `{% render 'nn-icon', icon: 'zip' %}` draws an icon inline; its colours follow `--nn-icon-ink`, `--nn-icon-accent`, `--nn-icon-tint`, `--nn-icon-cool` and `--nn-icon-bg` on any parent, with the brand colours as fallback. Generated: edit the SVG files in `prototype/site/assets/icons/` and run `python3 tools/icons/build.py`, never these files.
+- `sections/nn-icon-row.liquid`: Icon row, one block per column (icon, title, text), icon colours as section settings. Two presets: product benefits (home) and bedtime ritual (Lumi's page, navy and gold). The icon picker is kept in step with the icon files by the build script. Not yet run through `shopify theme check` (the CLI is not installed here).
 
 ## Check on first upload
 

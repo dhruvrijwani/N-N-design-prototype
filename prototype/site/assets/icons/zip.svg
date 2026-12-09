@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Two-way zip: one zip, a pull at each end, opening from the top or the bottom -->
+  <circle cx="24" cy="24" r="17" style="fill:var(--nn-icon-tint,#f2e6cc)" stroke="none"/>
+  <path d="M24 5.5v37" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <path d="M21.5 22.5H24M24 25h2.5M21.5 27.5H24M24 30h2.5M21.5 20H24M24 17.5h2.5" stroke-width="1.2" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <rect x="20.5" y="9" width="7" height="7" rx="2" style="stroke:var(--nn-icon-ink,#262729);fill:var(--nn-icon-bg,#ffffff)"/>
+  <rect x="20.5" y="32" width="7" height="7" rx="2" style="stroke:var(--nn-icon-ink,#262729);fill:var(--nn-icon-bg,#ffffff)"/>
+  <rect x="31" y="8.5" width="4.2" height="8" rx="2.1" stroke="none" style="fill:var(--nn-icon-accent,#e0c16e)"/>
+  <rect x="31" y="31.5" width="4.2" height="8" rx="2.1" stroke="none" style="fill:var(--nn-icon-accent,#e0c16e)"/>
+  <path d="M27.5 12.5H31M27.5 35.5H31" stroke-width="1.2" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <path d="M13 17V10m-2.4 2.4L13 10l2.4 2.4M13 31v7m-2.4-2.4L13 38l2.4-2.4" style="stroke:var(--nn-icon-accent,#e0c16e)"/>
+</svg>

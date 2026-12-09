@@ -96,7 +96,7 @@
   function prc(id) {
     var p = P[id];
     return '<article class="prc pc" data-print="' + p.print + '">' +
-      '<div class="pc__top"><a class="prc__media" href="' + url(id) + '"><span class="prc__motif">' + ART[p.print] + '</span><img src="' + img(p.imgs[0]) + '" alt="' + p.full + '" loading="lazy"></a>' +
+      '<div class="pc__top"><a class="prc__media" href="' + url(id) + '"><span class="prc__motif">' + ART.swatch[p.print] + '</span><img src="' + img(p.imgs[0]) + '" alt="' + p.full + '" loading="lazy"></a>' +
       sizesHTML(id) + '</div>' +
       '<div class="prc__b"><span class="t-label">Print ' + PRINTS[p.print].n + ' of 3</span><a class="t-h3" href="' + url(id) + '">' + p.printName + '</a><span class="pc__price">' + aed(p.price) + '</span>' +
         '<span class="t-small" style="grid-column:1/-1;opacity:.8">' + p.title + ' · ' + p.age + '</span>' +
@@ -215,6 +215,8 @@
   $$('[data-printcards]').forEach(function (el) { el.innerHTML = el.getAttribute('data-printcards').split(',').map(function (id) { return prc(id.trim()); }).join(''); });
   $$('[data-art]').forEach(function (el) { el.innerHTML = ART[el.getAttribute('data-art')]; });
   $$('[data-icon]').forEach(function (el) { el.innerHTML = I[el.getAttribute('data-icon')]; });
+  // the brand icon set (assets/icons/*.svg, bundled into icons.js by tools/icons/build.py)
+  $$('[data-nn-icon]').forEach(function (el) { el.innerHTML = (window.NN_ICONS || {})[el.getAttribute('data-nn-icon')] || ''; });
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {

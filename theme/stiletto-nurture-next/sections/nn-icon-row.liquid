@@ -1,0 +1,134 @@
+{%- comment -%}
+  Nurture & Next: icon row. One block per column: an icon from the brand set, a title and a line of text.
+  Used for the product benefits on the home page and for "A bedtime ritual in three steps" on Lumi's page.
+  Icons come from snippets/nn-icon.liquid (built from prototype/site/assets/icons/*.svg by tools/icons/build.py,
+  which also keeps the icon list in this schema up to date). Icon colours are section settings, so the same
+  icons work on cream and on Lumi's navy.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign count = section.blocks.size
+  if count > s.columns
+    assign count = s.columns
+  endif
+  if count < 1
+    assign count = 1
+  endif
+  assign tint = s.icon_tint
+  if s.icon_tint_opacity < 100
+    assign tint_alpha = s.icon_tint_opacity | divided_by: 100.0
+    assign tint = s.icon_tint | color_modify: 'alpha', tint_alpha
+  endif
+-%}
+<div class="section section--divider-{{ s.divider_style }} {{ s.section_padding }} nn-icons nn-icons--{{ s.align }}">
+  <div class="section__inner">
+    {%- if s.accent != blank or s.heading != blank -%}
+      <div class="nn-icons__head">
+        {%- if s.accent != blank -%}<p class="nn-icons__accent">{{ s.accent }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="ff-heading fs-heading-3-base">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <ul class="nn-icons__row" role="list">
+      {%- for block in section.blocks -%}
+        <li class="nn-icons__item" {{ block.shopify_attributes }}>
+          <span class="nn-icons__ic">{% render 'nn-icon', icon: block.settings.icon %}</span>
+          {%- if s.show_steps -%}<span class="nn-icons__step">{{ s.step_word }} {{ forloop.index }}</span>{%- endif -%}
+          {%- if block.settings.title != blank -%}<b class="nn-icons__t">{{ block.settings.title }}</b>{%- endif -%}
+          {%- if block.settings.text != blank -%}<p class="nn-icons__p">{{ block.settings.text }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --nn-icon-ink: {{ s.icon_ink }};
+    --nn-icon-accent: {{ s.icon_accent }};
+    --nn-icon-tint: {{ tint }};
+    --nn-icon-cool: {{ s.icon_cool }};
+    --nn-icon-bg: {{ s.background }};
+    background: {{ s.background }};
+    color: {{ s.text }};
+  }
+  #shopify-section-{{ section.id }} .nn-icons__head { margin-bottom: clamp(24px, 3vw, 36px); }
+  #shopify-section-{{ section.id }} .nn-icons--center .nn-icons__head { text-align: center; }
+  #shopify-section-{{ section.id }} .nn-icons__head h2 { color: {{ s.heading_color }}; margin: 0; }
+  #shopify-section-{{ section.id }} .nn-icons__accent { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: {{ s.accent_color }}; }
+  #shopify-section-{{ section.id }} .nn-icons__row { display: grid; grid-template-columns: repeat({{ count }}, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
+  #shopify-section-{{ section.id }} .nn-icons--center .nn-icons__item { text-align: center; }
+  #shopify-section-{{ section.id }} .nn-icons__ic { display: block; width: {{ s.icon_size }}px; height: {{ s.icon_size }}px; margin-bottom: 14px; }
+  #shopify-section-{{ section.id }} .nn-icons--center .nn-icons__ic { margin-inline: auto; }
+  #shopify-section-{{ section.id }} .nn-icon { display: block; width: 100%; height: 100%; overflow: visible; }
+  #shopify-section-{{ section.id }} .nn-icons__step { display: block; margin-bottom: 6px; font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: {{ s.accent_color }}; }
+  #shopify-section-{{ section.id }} .nn-icons__t { display: block; font-family: var(--font-heading, serif); font-weight: 400; font-size: 1.15rem; color: {{ s.heading_color }}; }
+  #shopify-section-{{ section.id }} .nn-icons__p { margin: 6px 0 0; font-size: .875rem; line-height: 1.55; }
+  @media (max-width: 749px) {
+    #shopify-section-{{ section.id }} .nn-icons__row { grid-template-columns: repeat({{ s.columns_mobile }}, minmax(0, 1fr)); }
+    #shopify-section-{{ section.id }} .nn-icons__ic { width: {{ s.icon_size | times: 0.85 | round }}px; height: {{ s.icon_size | times: 0.85 | round }}px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Icon row",
+  "tag": "section",
+  "class": "nn-icon-row",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "accent", "label": "Accent" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 6, "step": 1, "default": 5 },
+    { "type": "select", "id": "columns_mobile", "label": "Columns on mobile", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" } ], "default": "2" },
+    { "type": "select", "id": "align", "label": "Alignment", "options": [ { "value": "center", "label": "Centre" }, { "value": "left", "label": "Left" } ], "default": "center" },
+    { "type": "range", "id": "icon_size", "label": "Icon size", "min": 40, "max": 96, "step": 4, "unit": "px", "default": 60 },
+    { "type": "checkbox", "id": "show_steps", "label": "Number the columns (Step 1, Step 2…)", "default": false },
+    { "type": "text", "id": "step_word", "label": "Step label", "default": "Step" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f8f2eb" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#6b655f" },
+    { "type": "color", "id": "heading_color", "label": "Headings", "default": "#262729" },
+    { "type": "color", "id": "accent_color", "label": "Accent and step label", "default": "#7d6358" },
+    { "type": "header", "content": "Icon colours", "info": "Cream pages: the defaults. Lumi's page: lines #f3d39a, details #e4ab5c, round field #f3d39a at 10%, cool details #9db7b8, background #111b2f." },
+    { "type": "color", "id": "icon_ink", "label": "Lines", "default": "#262729" },
+    { "type": "color", "id": "icon_accent", "label": "Details", "default": "#e0c16e" },
+    { "type": "color", "id": "icon_tint", "label": "Round field", "default": "#f2e6cc" },
+    { "type": "range", "id": "icon_tint_opacity", "label": "Round field opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "color", "id": "icon_cool", "label": "Cool details", "default": "#8caaab" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "divider_style", "label": "Divider", "options": [ { "value": "none", "label": "None" }, { "value": "solid", "label": "Solid" } ], "default": "none" },
+    { "type": "select", "id": "section_padding", "label": "Padding", "options": [
+      { "value": "section--vertical-padding-none", "label": "None" },
+      { "value": "section--vertical-padding-top-bottom", "label": "Top and bottom" },
+      { "value": "section--vertical-padding-top-only", "label": "Top only" },
+      { "value": "section--vertical-padding-bottom-only", "label": "Bottom only" } ], "default": "section--vertical-padding-top-bottom" }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "cuff", "label": "Cuff" }, { "value": "feather", "label": "Feather" }, { "value": "spin", "label": "Spin" }, { "value": "tag", "label": "Tag" }, { "value": "tell", "label": "Tell" }, { "value": "temperature", "label": "Temperature" }, { "value": "tuck-in", "label": "Tuck in" }, { "value": "zip", "label": "Zip" } ], "default": "temperature" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Temperature-responsive" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Icon row: product benefits", "settings": { "columns": 5 }, "blocks": [
+      { "type": "column", "settings": { "icon": "temperature", "title": "Temperature-responsive" } },
+      { "type": "column", "settings": { "icon": "feather", "title": "Featherlight soft" } },
+      { "type": "column", "settings": { "icon": "zip", "title": "Two-way zip" } },
+      { "type": "column", "settings": { "icon": "cuff", "title": "Fold-over cuffs" } },
+      { "type": "column", "settings": { "icon": "tag", "title": "No scratchy tags" } }
+    ] },
+    { "name": "Icon row: bedtime ritual", "settings": { "accent": "How to play", "heading": "A bedtime ritual in three steps", "columns": 3, "columns_mobile": "1", "align": "left", "icon_size": 72, "show_steps": true,
+      "background": "#17243c", "text": "#c9c4bd", "heading_color": "#f8f2eb", "accent_color": "#e4ab5c",
+      "icon_ink": "#f3d39a", "icon_accent": "#e4ab5c", "icon_tint": "#f3d39a", "icon_tint_opacity": 10, "icon_cool": "#9db7b8" }, "blocks": [
+      { "type": "column", "settings": { "icon": "spin", "title": "Spin", "text": "Let them spin Lumi’s wheel from the box, or the one on this page." } },
+      { "type": "column", "settings": { "icon": "tell", "title": "Tell", "text": "Say where Lumi is going tonight. They decide what happens next." } },
+      { "type": "column", "settings": { "icon": "tuck-in", "title": "Tuck in", "text": "Finish with Lumi’s book for that adventure, read slowly, lights low." } }
+    ] }
+  ]
+}
+{% endschema %}

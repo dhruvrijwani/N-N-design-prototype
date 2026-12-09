@@ -1,0 +1,2 @@
+doc/*.psd filter=lfs diff=lfs merge=lfs -text
+doc/*.ai filter=lfs diff=lfs merge=lfs -text

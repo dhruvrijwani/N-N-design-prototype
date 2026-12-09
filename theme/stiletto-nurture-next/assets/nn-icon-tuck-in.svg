@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Tuck in: Lumi's book for tonight's adventure, read under the moon -->
+  <circle cx="24" cy="27" r="17" style="fill:var(--nn-icon-tint,#f2e6cc)" stroke="none"/>
+  <path d="M24 22c-3.6-2.6-8.6-3.1-14-2.3v16.5c5.4-.8 10.4-.3 14 2.3 3.6-2.6 8.6-3.1 14-2.3V19.7c-5.4-.8-10.4-.3-14 2.3Z" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <path d="M24 22v16.5" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <path d="M14 25c2.5-.3 4.6 0 6.5.8M14 29c2.5-.3 4.6 0 6.5.8M27.5 25.8c1.9-.8 4-1.1 6.5-.8" stroke-width="1.2" style="stroke:var(--nn-icon-ink,#262729)"/>
+  <path d="M25.6 6.2a6 6 0 1 0 7.2 8.4 5 5 0 0 1-7.2-8.4Z" stroke="none" style="fill:var(--nn-icon-accent,#e0c16e)"/>
+  <path d="M15 9.5c.3 1.4.9 2 2.3 2.3-1.4.3-2 .9-2.3 2.3-.3-1.4-.9-2-2.3-2.3 1.4-.3 2-.9 2.3-2.3ZM38.5 8c.2 1 .6 1.4 1.6 1.6-1 .2-1.4.6-1.6 1.6-.2-1-.6-1.4-1.6-1.6 1-.2 1.4-.6 1.6-1.6Z" stroke="none" style="fill:var(--nn-icon-accent,#e0c16e)"/>
+</svg>
