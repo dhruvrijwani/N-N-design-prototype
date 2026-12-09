@@ -180,7 +180,7 @@
         </button>
         <span class="lw__hint" aria-hidden="true">Tap the wheel</span>
       </div>
-      <div class="lw__act rv" data-build="custom" data-build-label="Part of the wheel section: when the wheel stops, the card shows that adventure’s opening lines to read aloud, a question for the child, Buy the book on Amazon (NEEDS INPUT: one Amazon link per book, a URL metafield) and a link to the book in the Library" data-build-pos="br">
+      <div class="lw__act rv" data-build="custom" data-build-label="Part of the wheel section: when the wheel stops, the card shows that adventure’s opening lines to read aloud, a question for the child, Buy the book on Amazon (NEEDS INPUT: one Amazon link per book, a URL metafield)" data-build-pos="br">
         <div class="btns"><button class="btn btn--glow" type="button" data-f="spin">Spin the wheel</button><a class="btn btn--line-light" href="library.html">Visit Lumi’s Library</a></div>
         <div class="result" data-f="result" aria-live="polite"><div><span class="kicker">Tonight’s adventure</span><p class="t-h2">Spin to find out.</p></div></div>
       </div>
@@ -251,7 +251,7 @@
   var OP = { 'whos-hiding': '58% 58%', 'living-sandcastle': '42% 50%', 'balloon-tree': '50% 52%', 'all-aboard': '55% 38%', 'sea-of-surprises': '40% 56%', 'knock-knock': '55% 45%' };
   // the six books, square covers, in wheel order
   f('books').innerHTML = S.map(function (b, k) {
-    return '<article class="bk" data-k="' + k + '" id="bk-' + b.slug + '"><a class="bk__img" href="library.html#' + b.slug + '" aria-label="' + b.title.replace(/"/g, '&quot;') + ' in Lumi’s Library"><img src="' + B.cover(b) + '" alt="" loading="lazy"></a><b class="bk__t">' + b.title + '</b><p class="bk__l">' + b.line + '</p>' + amz(b, 'bk__buy', 'Buy on Amazon') + '</article>';
+    return '<article class="bk" data-k="' + k + '" id="bk-' + b.slug + '"><a class="bk__img" href="library.html#' + b.slug + '" aria-label="' + b.title.replace(/"/g, '&quot;') + ' in Lumi’s Library"><img src="assets/img/lumi/scene-' + b.slug + '.webp" alt="" loading="lazy" style="object-position:' + OP[b.slug] + '"></a><b class="bk__t">' + b.title + '</b><p class="bk__l">' + b.line + '</p>' + amz(b, 'bk__buy', 'Buy on Amazon') + '</article>';
   }).join('');
 
   function sparkle() {
@@ -285,7 +285,7 @@
       var b = S[pick];
       document.querySelector('.bk[data-k="' + pick + '"]').classList.add('is-on');
       result.classList.add('has-book');
-      result.innerHTML = '<img class="result__cover" src="assets/img/lumi/scene-' + b.slug + '.webp" alt="" style="object-position:' + OP[b.slug] + '"><div><span class="kicker">Tonight’s adventure</span><p class="t-h2">' + b.title + '</p><p class="result__start">' + b.start + '</p><p class="result__ask"><b>Your turn</b>' + b.ask + '</p><div class="btns">' + amz(b, 'btn btn--sm btn--glow', 'Buy the book on Amazon') + '<a class="result__lib" href="library.html#' + b.slug + '">Read about it in the Library</a></div></div>';
+      result.innerHTML = '<img class="result__cover" src="assets/img/lumi/scene-' + b.slug + '.webp" alt="" style="object-position:' + OP[b.slug] + '"><div><span class="kicker">Tonight’s adventure</span><p class="t-h2">' + b.title + '</p><p class="result__start">' + b.start + '</p><p class="result__ask"><b>Your turn</b>' + b.ask + '</p><div class="btns">' + amz(b, 'btn btn--sm btn--glow', 'Buy the book on Amazon') + '</div></div>';
       sparkle();
     }, reduce ? 50 : 4000);
   }

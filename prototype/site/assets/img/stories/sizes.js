@@ -1,40 +1,40 @@
 /* Pixel sizes of the story artwork, written by tools/story-art/extract.py. Do not edit by hand. */
 window.STORY_SIZES = {
 "atlas/bird-moon": [
-460,
-508
+915,
+996
 ],
 "atlas/book": [
-127,
-122
+244,
+231
 ],
 "atlas/bunny-moon": [
-523,
-596
+1044,
+1189
 ],
 "atlas/cloud-moon": [
-449,
-333
+885,
+643
 ],
 "atlas/cloud-star": [
-412,
-283
+758,
+555
 ],
 "atlas/elephant": [
-634,
-854
+1255,
+1690
 ],
 "atlas/teddy-plane": [
-411,
-427
+809,
+841
 ],
 "atlas/teddy-window": [
-722,
-1019
+1440,
+2023
 ],
 "atlas/trail": [
-424,
-310
+843,
+613
 ],
 "common/moon": [
 245,
@@ -85,12 +85,12 @@ window.STORY_SIZES = {
 784
 ],
 "hush/cloud-1": [
-394,
-181
+596,
+413
 ],
 "hush/cloud-moon": [
-445,
-333
+891,
+646
 ],
 "hush/star-a": [
 121,

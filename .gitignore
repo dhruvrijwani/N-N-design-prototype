@@ -5,3 +5,7 @@ stiletto-shopify-theme-*.zip
 
 # exports meant to be shared: the Our story PDFs
 !prototype/exports/*.pdf
+
+# story-art tooling: the EDSR model (download, see extract.py) and its cache
+tools/story-art/models/
+tools/story-art/.cache/

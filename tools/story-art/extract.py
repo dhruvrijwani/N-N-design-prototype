@@ -1,8 +1,15 @@
 """Cut the print-story artwork out of the client's PSD (doc/P & D's.psd) for the website.
 
-Run from the repository root with a Python that has psd-tools, pillow, numpy and scipy:
+Run from the repository root with a Python that has psd-tools, pillow, numpy, scipy and
+opencv-contrib-python-headless (4.x):
 
     python tools/story-art/extract.py
+
+The Dream Atlas artwork in the PSD is a small, JPEG-blocky raster (2448 px wide), so its pieces are
+cleaned and upscaled with the EDSR super-resolution model before they are cut out. Put the model at
+tools/story-art/models/EDSR_x4.pb (38 MB, not in the repository):
+    https://raw.githubusercontent.com/Saafke/EDSR_Tensorflow/master/models/EDSR_x4.pb
+Upscaled regions are cached in tools/story-art/.cache/.
 
 It writes transparent WebP pieces to prototype/site/assets/img/stories/{common,moon,atlas,hush}/,
 the three story thumbnails (cover-*.webp, 4:5) and round print swatches (swatch-*.webp), and
@@ -14,7 +21,8 @@ Where the art comes from (artboards in the PSD):
   Hush Hush       the embroidery (Teddy asleep on a cloud, two stars) and the socks AOP (sleepy teddies)
 If the client sends new artwork, replace the PSD and adjust the boxes below (x0, y0, x1, y1 in layer pixels).
 """
-import json, os, sys
+import hashlib, json, os, sys
+import cv2
 import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage as ndi
@@ -30,6 +38,36 @@ PAPER_ATLAS = (239, 231, 221)   # the AOP print
 PAPER_HUSH = (246, 242, 236)    # the socks AOP, a touch warmer
 
 SIZES = {}
+HERE = os.path.dirname(os.path.abspath(__file__))
+UP = 2          # Dream Atlas pieces are saved at twice the PSD's pixels
+_sr = None
+
+
+def upscale(rgb, box, pad):
+    """The region box (+ pad) of rgb, deblocked, upscaled x4 with EDSR, brought to x2 and lightly
+    sharpened. Returns the upscaled region and the box inside it (both at x2)."""
+    global _sr
+    x0, y0 = max(0, box[0] - pad), max(0, box[1] - pad)
+    x1, y1 = min(rgb.shape[1], box[2] + pad), min(rgb.shape[0], box[3] + pad)
+    reg = np.ascontiguousarray(rgb[y0:y1, x0:x1].astype(np.uint8))
+    key = hashlib.md5(reg.tobytes()).hexdigest()[:16]
+    cache = os.path.join(HERE, '.cache', key + '.png')
+    if os.path.exists(cache):
+        up = np.array(Image.open(cache).convert('RGB'))
+    else:
+        if _sr is None:
+            _sr = cv2.dnn_superres.DnnSuperResImpl_create()
+            _sr.readModel(os.path.join(HERE, 'models', 'EDSR_x4.pb')); _sr.setModel('edsr', 4)
+        bgr = cv2.fastNlMeansDenoisingColored(cv2.cvtColor(reg, cv2.COLOR_RGB2BGR), None, 3, 3, 5, 15)
+        big = _sr.upsample(bgr)
+        big = cv2.resize(big, (reg.shape[1] * UP, reg.shape[0] * UP), interpolation=cv2.INTER_AREA)
+        soft = cv2.GaussianBlur(big, (0, 0), 1.4)
+        big = cv2.addWeighted(big, 1.45, soft, -.45, 0)
+        up = cv2.cvtColor(big, cv2.COLOR_BGR2RGB)
+        os.makedirs(os.path.dirname(cache), exist_ok=True); Image.fromarray(up).save(cache)
+        print('  upscaled', box)
+    inner = ((box[0] - x0) * UP, (box[1] - y0) * UP, (box[2] - x0) * UP, (box[3] - y0) * UP)
+    return up.astype(float), inner
 
 
 def save(img, rel, max_side=None, quality=84):
@@ -84,7 +122,7 @@ def matte(rgb, paper, box, pad=16, lo=7, hi=20, close=3, fill=False, min_comp=12
     return crop_alpha(Image.fromarray(np.dstack([col, alpha * 255]).astype(np.uint8)))
 
 
-def solid_matte(rgb, paper, box, pad=16, hi=14, radius=10, feather=1.6):
+def solid_matte(rgb, paper, box, pad=16, hi=14, radius=10, feather=1.6, open_r=0, clear=None):
     """For clouds, whose body is the colour of the paper: find the outline, close it with a round
     brush, fill it, round it off and feather the edge, so the cloud stays solid on darker skies."""
     x0, y0, x1, y1 = box
@@ -100,6 +138,17 @@ def solid_matte(rgb, paper, box, pad=16, hi=14, radius=10, feather=1.6):
     m = ndi.distance_transform_edt(~m) <= radius          # close with a round brush
     m = ndi.distance_transform_edt(m) > radius
     m = ndi.binary_fill_holes(m)
+    if clear:                                               # take these rectangles (region pixels) off the shape
+        for cx0, cy0, cx1, cy1 in clear:
+            m[max(0, cy0 - y0 + radius + 2):max(0, cy1 - y0 + radius + 2), max(0, cx0 - x0 + radius + 2):max(0, cx1 - x0 + radius + 2)] = False
+        lab, n = ndi.label(m)
+        if n > 1: m = lab == np.argmax(ndi.sum(m, lab, range(1, n + 1))) + 1
+        r = 16; yy, xx = np.mgrid[-r:r + 1, -r:r + 1]          # round off the corners the cut leaves
+        rounded = ndi.binary_opening(m, structure=xx * xx + yy * yy <= r * r)
+        near = np.zeros_like(m)
+        for cx0, cy0, cx1, cy1 in clear:
+            near[max(0, cy0 - y0 + radius + 2 - 40):max(0, cy1 - y0 + radius + 2 + 40), max(0, cx0 - x0 + radius + 2 - 40):max(0, cx1 - x0 + radius + 2 + 40)] = True
+        m = np.where(near, rounded, m)
     m = ndi.gaussian_filter(m.astype(float), 2.5) > .5    # round off the corners
     m = m[radius + 2:-radius - 2, radius + 2:-radius - 2]
     alpha = np.clip(ndi.gaussian_filter(m.astype(float), feather) * 1.15 - .08, 0, 1)
@@ -149,13 +198,24 @@ def main():
     save(famc, 'moon/family', 1200)
 
     # ---- Dream Atlas (soft matte: these sit on the AOP's own paper) ----
+    #      cut from the deblocked, upscaled print (see upscale), at twice the PSD's pixels
     for name, box in [('teddy-plane', (1631, 2830, 2033, 3243)), ('teddy-window', (278, 984, 1007, 2010)), ('bunny-moon', (1801, 1416, 2332, 2020)),
-                      ('bird-moon', (1095, 138, 1542, 646)), ('elephant', (361, 2561, 978, 3413)), ('cloud-star', (1955, 427, 2350, 713)),
+                      ('bird-moon', (1095, 138, 1542, 646)), ('elephant', (361, 2561, 978, 3413)), ('cloud-star', (1981, 427, 2350, 713)),
                       ('cloud-moon', (1145, 2318, 1596, 2654)), ('book', (1049, 1228, 1179, 1355)), ('trail', (1956, 3110, 2372, 3392))]:
-        save(matte(aop, PAPER_ATLAS, box, min_comp=40 if name == 'trail' else 120), 'atlas/' + name)
-    # clouds that must stay solid on darker skies (Hush Hush): close and fill the outline
-    for name, box in [('cloud-1', (1955, 548, 2350, 713)), ('cloud-moon', (1145, 2318, 1596, 2654))]:
-        save(solid_matte(aop, PAPER_ATLAS, box), 'hush/' + name)
+        up, ib = upscale(aop, box, 16)
+        save(matte(up, PAPER_ATLAS, ib, pad=32, close=6, min_comp=(40 if name == 'trail' else 120) * UP * UP), 'atlas/' + name)
+    # clouds that must stay solid on any sky: close and fill the outline. cloud-1 is the whole cloud
+    # under the star (the star painted out), so its top is not cut off
+    # cloud-1: the whole cloud at the foot of the left window arch (nothing sits on it); the thin arch
+    # lines that touch it are trimmed off with a small round brush
+    box = (285, 1785, 600, 2000)
+    up, ib = upscale(aop, box, 16)
+    ox, oy = box[0] - 16, box[1] - 16                       # the upscaled region's corner, in PSD pixels
+    zones = [((x0 - ox) * UP, (y0 - oy) * UP, (x1 - ox) * UP, (y1 - oy) * UP) for x0, y0, x1, y1 in
+             [(387, 1700, 421, 1811), (378, 1700, 448, 1799), (578, 1900, 700, 2010)]]   # the arch lines above and right of the cloud
+    save(solid_matte(up, PAPER_ATLAS, ib, pad=32, radius=20, feather=3.2, clear=zones), 'hush/cloud-1')
+    up, ib = upscale(aop, (1145, 2318, 1596, 2654), 16)
+    save(solid_matte(up, PAPER_ATLAS, ib, pad=32, radius=20, feather=3.2), 'hush/cloud-moon')
 
     # ---- Hush Hush ----
     a = np.array(emb).astype(float); rgb, al = a[..., :3], a[..., 3] / 255
@@ -184,7 +244,10 @@ def main():
     # Dream Atlas: a window onto the AOP print (Bunny fishing on the moon, Teddy flying home)
     s = aop.shape[1] / 976.0
     box = (int(382 * s), int(540 * s), int(976 * s), int(540 * s + 594 * s * 1.25))
-    save(Image.fromarray(aop[box[1]:box[3], box[0]:box[2]].astype(np.uint8)).resize((W, H), Image.LANCZOS), 'cover-atlas', quality=86)
+    #    (this crop is larger than the thumbnail, so it is only deblocked, not upscaled)
+    reg = np.ascontiguousarray(aop[box[1]:box[3], box[0]:box[2]].astype(np.uint8))
+    reg = cv2.cvtColor(cv2.fastNlMeansDenoisingColored(cv2.cvtColor(reg, cv2.COLOR_RGB2BGR), None, 3, 3, 5, 15), cv2.COLOR_BGR2RGB)
+    save(Image.fromarray(reg).resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 40, 2)), 'cover-atlas', quality=86)
     # Hush Hush: the embroidery, Teddy asleep on his cloud under two stars
     c = Image.new('RGBA', (W, H), PAPER_HUSH + (255,))
     b2 = bear.resize((760, round(bear.height * 760 / bear.width)), Image.LANCZOS)
