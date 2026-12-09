@@ -214,9 +214,10 @@ def main():
     ox, oy = box[0] - 16, box[1] - 16                       # the upscaled region's corner, in PSD pixels
     zones = [((x0 - ox) * UP, (y0 - oy) * UP, (x1 - ox) * UP, (y1 - oy) * UP) for x0, y0, x1, y1 in
              [(387, 1700, 421, 1811), (378, 1700, 448, 1799), (587, 1936, 640, 1972), (567, 1947, 587, 1972)]]   # the arch line above the cloud
-    save(solid_matte(up, PAPER_ATLAS, ib, pad=32, radius=20, feather=3.2, clear=zones), 'hush/cloud-1')
-    up, ib = upscale(aop, (1145, 2318, 1596, 2654), 16)
-    save(solid_matte(up, PAPER_ATLAS, ib, pad=32, radius=20, feather=3.2), 'hush/cloud-moon')
+    save(solid_matte(up, PAPER_ATLAS, ib, pad=32, radius=20, feather=3.2, clear=zones), 'atlas/cloud-plain')
+    # Hush Hush keeps its first clouds (cut at the PSD's own size, as approved)
+    for name, box in [('cloud-1', (1955, 548, 2350, 713)), ('cloud-moon', (1145, 2318, 1596, 2654))]:
+        save(solid_matte(aop, PAPER_ATLAS, box), 'hush/' + name)
 
     # ---- Hush Hush ----
     a = np.array(emb).astype(float); rgb, al = a[..., :3], a[..., 3] / 255

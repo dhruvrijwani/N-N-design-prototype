@@ -16,6 +16,10 @@ window.STORY_SIZES = {
 885,
 643
 ],
+"atlas/cloud-plain": [
+614,
+413
+],
 "atlas/cloud-star": [
 758,
 555
@@ -85,12 +89,12 @@ window.STORY_SIZES = {
 784
 ],
 "hush/cloud-1": [
-614,
-413
+394,
+181
 ],
 "hush/cloud-moon": [
-891,
-646
+445,
+333
 ],
 "hush/star-a": [
 121,
