@@ -96,7 +96,7 @@
   function prc(id) {
     var p = P[id];
     return '<article class="prc pc" data-print="' + p.print + '">' +
-      '<div class="pc__top"><a class="prc__media" href="' + url(id) + '"><span class="prc__motif">' + ART.swatch[p.print] + '</span><img src="' + img(p.imgs[0]) + '" alt="' + p.full + '" loading="lazy"></a>' +
+      '<div class="pc__top"><a class="prc__media" href="' + url(id) + '"><span class="prc__motif">' + ART[p.print] + '</span><img src="' + img(p.imgs[0]) + '" alt="' + p.full + '" loading="lazy"></a>' +
       sizesHTML(id) + '</div>' +
       '<div class="prc__b"><span class="t-label">Print ' + PRINTS[p.print].n + ' of 3</span><a class="t-h3" href="' + url(id) + '">' + p.printName + '</a><span class="pc__price">' + aed(p.price) + '</span>' +
         '<span class="t-small" style="grid-column:1/-1;opacity:.8">' + p.title + ' · ' + p.age + '</span>' +
@@ -115,7 +115,7 @@
     '<a class="mega__card" href="bundles.html"><img src="' + img('basket-wide') + '" alt=""><span>Build a bundle, save 7%</span></a>' +
   '</div></div>';
   var megaStories = '<div class="mega"><div class="wrap mega__in mega__in--stories">' +
-    Object.keys(PRINTS).map(function (k) { return '<a class="mega__cover cov" href="print-story.html?s=' + k + '" data-print="' + k + '"><div class="cov__art">' + ART[k] + '</div><b>' + PRINTS[k].name + '</b></a>'; }).join('') +
+    Object.keys(PRINTS).map(function (k) { return '<a class="mega__cover cov" href="print-story.html?s=' + k + '" data-print="' + k + '"><div class="cov__art">' + ART['cover-' + k] + '</div><b>' + PRINTS[k].name + '</b></a>'; }).join('') +
     '<div><h4 class="t-label">Stories</h4><ul><li><a href="prints.html">Lumi’s wheel</a></li><li><a href="library.html">Lumi’s Library</a></li><li><a href="journal.html">Journal</a></li></ul></div>' +
   '</div></div>';
 

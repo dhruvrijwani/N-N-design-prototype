@@ -63,7 +63,7 @@
   .row__hd b { font-weight: 500; }
   .pswatch { display: flex; gap: 10px; }
   .pswatch a { position: relative; width: 52px; height: 52px; border-radius: 50%; background: var(--p-bg); color: var(--p-fg); display: grid; place-items: center; transition: transform var(--t-fast) var(--ease); }
-  .pswatch a .art-swatch { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .pswatch a svg { width: 34px; height: 34px; }
   .pswatch a:hover { transform: translateY(-2px); }
   .pswatch a.is-on::after { content: ""; position: absolute; inset: -5px; border: 1.5px solid var(--charcoal); border-radius: 50%; }
   .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-2); }
@@ -237,7 +237,7 @@
 
   if (aero) {
     f('printname').textContent = p.printName;
-    f('prints').innerHTML = NN.siblings(id).map(function (k) { var s = NN.P[k]; return '<a href="' + NN.url(k) + '" data-print="' + s.print + '" class="' + (k === id ? 'is-on' : '') + '" title="' + s.printName + '" aria-label="' + s.printName + '">' + NN.ART.swatch[s.print] + '</a>'; }).join('');
+    f('prints').innerHTML = NN.siblings(id).map(function (k) { var s = NN.P[k]; return '<a href="' + NN.url(k) + '" data-print="' + s.print + '" class="' + (k === id ? 'is-on' : '') + '" title="' + s.printName + '" aria-label="' + s.printName + '">' + NN.ART[s.print] + '</a>'; }).join('');
     var tw = NN.twin(id), mine = p.g === 'sleepsuit';
     f('seg').innerHTML = '<a href="' + NN.url(mine ? id : tw) + '" class="' + (mine ? 'is-on' : '') + '">Sleepsuit<span>0–12M · AED 349</span></a><a href="' + NN.url(mine ? tw : id) + '" class="' + (mine ? '' : 'is-on') + '">PJ set<span>12M–4Y · AED 379</span></a>';
     f('bcta').href = 'bundles.html?b=rotation&add=' + id;
@@ -292,7 +292,7 @@
 
   if (aero) {
     var S = window.STORIES[p.print];
-    f('story').innerHTML = '<div class="story__main pfield" data-print="' + p.print + '"><div class="cov__art">' + NN.ART[p.print] + '</div><div><span class="t-label" style="opacity:.75">Story ' + NN.PRINTS[p.print].n + ' · ' + p.printName + '</span><p class="lines" style="margin:14px 0 22px">' + S.pages[0].join('<br>') + '</p><a class="btn ' + (p.print === 'moon' ? 'btn--light' : '') + '" href="print-story.html?s=' + p.print + '">Read the story</a></div></div>';
+    f('story').innerHTML = '<div class="story__main pfield" data-print="' + p.print + '"><div class="cov__art" style="background:transparent">' + NN.ART[p.print] + '</div><div><span class="t-label" style="opacity:.75">Story ' + NN.PRINTS[p.print].n + ' · ' + p.printName + '</span><p class="lines" style="margin:14px 0 22px">' + S.pages[0].join('<br>') + '</p><a class="btn ' + (p.print === 'moon' ? 'btn--light' : '') + '" href="print-story.html?s=' + p.print + '">Read the story</a></div></div>';
   }
   var recs = (aero ? [NN.twin(id), 'cloud-hopper', 'little-wild-trio'] : ['sleepsuit-moon', 'pj-moon', id === 'cloud-hopper' ? 'little-wild-trio' : 'cloud-hopper']);
   recs = recs.concat(NN.ORDER.filter(function (k) { return k !== id && recs.indexOf(k) < 0; })).slice(0, 4);
