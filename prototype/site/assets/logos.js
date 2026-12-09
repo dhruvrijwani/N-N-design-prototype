@@ -3,14 +3,14 @@ window.NN_LOGO = {"primary": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=
 /* Print motifs and Lumi: line drawings standing in for the real print artwork. */
 window.NN_ART = {
     // the three print stories, as thumbnails made from the client's print artwork (tools/story-art/extract.py)
-    moon: '<img class="art-cover" src="assets/img/stories/cover-moon.webp" alt="" width="1000" height="1250" loading="lazy">',
-    atlas: '<img class="art-cover" src="assets/img/stories/cover-atlas.webp" alt="" width="1000" height="1250" loading="lazy">',
-    hush: '<img class="art-cover" src="assets/img/stories/cover-hush.webp" alt="" width="1000" height="1250" loading="lazy">',
+    moon: '<img class="art-cover" src="assets/img/stories/cover-moon.webp?v=20261209b" alt="" width="1000" height="1250" loading="lazy">',
+    atlas: '<img class="art-cover" src="assets/img/stories/cover-atlas.webp?v=20261209b" alt="" width="1000" height="1250" loading="lazy">',
+    hush: '<img class="art-cover" src="assets/img/stories/cover-hush.webp?v=20261209b" alt="" width="1000" height="1250" loading="lazy">',
     // round print swatches (product swatches and the badge on product cards)
     swatch: {
-      moon: '<img class="art-swatch" src="assets/img/stories/swatch-moon.webp" alt="" width="240" height="240" loading="lazy">',
-      atlas: '<img class="art-swatch" src="assets/img/stories/swatch-atlas.webp" alt="" width="240" height="240" loading="lazy">',
-      hush: '<img class="art-swatch" src="assets/img/stories/swatch-hush.webp" alt="" width="240" height="240" loading="lazy">'
+      moon: '<img class="art-swatch" src="assets/img/stories/swatch-moon.webp?v=20261209b" alt="" width="240" height="240" loading="lazy">',
+      atlas: '<img class="art-swatch" src="assets/img/stories/swatch-atlas.webp?v=20261209b" alt="" width="240" height="240" loading="lazy">',
+      hush: '<img class="art-swatch" src="assets/img/stories/swatch-hush.webp?v=20261209b" alt="" width="240" height="240" loading="lazy">'
     },
     lumi: '<img class="lumi-img" src="assets/img/lumi/lumi.webp" alt="" width="887" height="904">'
   };

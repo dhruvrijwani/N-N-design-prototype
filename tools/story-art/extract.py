@@ -144,7 +144,8 @@ def solid_matte(rgb, paper, box, pad=16, hi=14, radius=10, feather=1.6, open_r=0
         lab, n = ndi.label(m)
         if n > 1: m = lab == np.argmax(ndi.sum(m, lab, range(1, n + 1))) + 1
         r = 16; yy, xx = np.mgrid[-r:r + 1, -r:r + 1]          # round off the corners the cut leaves
-        rounded = ndi.binary_opening(m, structure=xx * xx + yy * yy <= r * r)
+        disk = xx * xx + yy * yy <= r * r
+        rounded = ndi.binary_closing(ndi.binary_opening(m, structure=disk), structure=disk)
         near = np.zeros_like(m)
         for cx0, cy0, cx1, cy1 in clear:
             near[max(0, cy0 - y0 + radius + 2 - 40):max(0, cy1 - y0 + radius + 2 + 40), max(0, cx0 - x0 + radius + 2 - 40):max(0, cx1 - x0 + radius + 2 + 40)] = True
@@ -208,11 +209,11 @@ def main():
     # under the star (the star painted out), so its top is not cut off
     # cloud-1: the whole cloud at the foot of the left window arch (nothing sits on it); the thin arch
     # lines that touch it are trimmed off with a small round brush
-    box = (285, 1785, 600, 2000)
+    box = (285, 1785, 578, 2000)                             # stops where the arch's side line begins
     up, ib = upscale(aop, box, 16)
     ox, oy = box[0] - 16, box[1] - 16                       # the upscaled region's corner, in PSD pixels
     zones = [((x0 - ox) * UP, (y0 - oy) * UP, (x1 - ox) * UP, (y1 - oy) * UP) for x0, y0, x1, y1 in
-             [(387, 1700, 421, 1811), (378, 1700, 448, 1799), (578, 1900, 700, 2010)]]   # the arch lines above and right of the cloud
+             [(387, 1700, 421, 1811), (378, 1700, 448, 1799), (587, 1936, 640, 1972), (567, 1947, 587, 1972)]]   # the arch line above the cloud
     save(solid_matte(up, PAPER_ATLAS, ib, pad=32, radius=20, feather=3.2, clear=zones), 'hush/cloud-1')
     up, ib = upscale(aop, (1145, 2318, 1596, 2654), 16)
     save(solid_matte(up, PAPER_ATLAS, ib, pad=32, radius=20, feather=3.2), 'hush/cloud-moon')

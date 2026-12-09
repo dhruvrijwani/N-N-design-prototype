@@ -19,7 +19,7 @@
     var s = SZ[name] || [1, 1], h = w * s[1] / s[0], tr = [];
     if (o.flip) tr.push('translate(' + n(2 * x) + ' 0) scale(-1 1)');
     if (o.rot) tr.push('rotate(' + o.rot + ' ' + n(x) + ' ' + n(y - h / 2) + ')');
-    var img = '<image href="' + B + name + '.webp" x="' + n(x - w / 2) + '" y="' + n(y - h) + '" width="' + n(w) + '" height="' + n(h) + '"' +
+    var img = '<image href="' + B + name + '.webp?v=20261209b" x="' + n(x - w / 2) + '" y="' + n(y - h) + '" width="' + n(w) + '" height="' + n(h) + '"' +
       (tr.length ? ' transform="' + tr.join(' ') + '"' : '') + (o.op ? ' opacity="' + o.op + '"' : '') + '/>';
     return o.cls ? '<g class="' + o.cls + '"' + (o.delay != null ? ' style="animation-delay:' + o.delay + 's"' : '') + '>' + img + '</g>' : img;
   }
@@ -102,7 +102,7 @@
       { l: 'split', flip: true, big: [1], art: function () { return svg(800, 900, stars(5, 60, 60, 760, 220, 23, 12, 22) + '<g class="bob">' + at('atlas/teddy-plane', 400, 470, 400) + pic('hush/cloud-1', 320, 600, 300) + pic('hush/cloud-1', 540, 590, 240, { flip: true }) + pic('hush/cloud-1', 430, 680, 380, { flip: true }) + at('hush/cloud-1', 440, 330, 140) + '</g>'); } },
       { l: 'fog', art: function () {
         // clouds drift in from every side; a soft haze swallows the moon
-        var c = [[150, 260, 420], [470, 200, 360, 1], [1150, 220, 380], [1450, 300, 420, 1], [90, 560, 400, 1], [1520, 620, 440], [330, 860, 440], [1260, 900, 460, 1], [760, 960, 480]];
+        var c = [[130, 250, 330], [420, 200, 300, 1], [1180, 210, 310], [1470, 290, 330, 1], [80, 540, 320, 1], [1530, 600, 340], [250, 870, 340], [560, 930, 330, 1], [1040, 930, 340], [1340, 880, 330, 1]];
         return svg(W, H, at('common/moon-small', 1300, 140, 70, { op: .35 }) + pic('atlas/teddy-plane', 800, 800, 200, { op: .3 }) + c.map(function (k) { return pic('hush/cloud-1', k[0], k[1], k[2], { flip: !!k[3] }); }).join('') + glow(800, 450, 700, '#f6f1ea', .75));
       } },
       { l: 'type', big: [3], art: function () { return svg(900, 300, pic('hush/cloud-1', 190, 290, 320) + pic('hush/cloud-1', 720, 290, 280, { flip: true }) + glow(452, 60, 90, '#e8c77a', .5) + pic('atlas/cloud-star', 450, 300, 400, { cls: 'tw2' }), 'xMidYMid meet'); } },

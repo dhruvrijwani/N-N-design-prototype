@@ -85,7 +85,7 @@ window.STORY_SIZES = {
 784
 ],
 "hush/cloud-1": [
-596,
+614,
 413
 ],
 "hush/cloud-moon": [
