@@ -114,8 +114,11 @@
     '<div><h4 class="t-label">By print</h4><ul>' + printLinks + '</ul></div>' +
     '<a class="mega__card" href="bundles.html"><img src="' + img('basket-wide') + '" alt=""><span>Build a bundle, save 7%</span></a>' +
   '</div></div>';
-  var megaStories = '<div class="mega mega--sm"><div class="mega__in mega__in--stories">' +
+  var megaStories = '<div class="mega"><div class="wrap mega__in mega__in--stories">' +
     '<div><h4 class="t-label">Books &amp; Resources</h4><ul><li><a href="prints.html">Lumi’s World</a></li><li><a href="library.html">Shop Our Books</a></li><li><a href="journal.html">The Journal</a></li></ul></div>' +
+    '<a class="mega__card" href="prints.html"><img src="' + img('lumi/scene-balloon-tree') + '" alt=""><span>Where will Lumi go tonight?</span></a>' +
+    '<a class="mega__card" href="library.html"><img src="' + img('lumi/scene-all-aboard') + '" alt=""><span>Little stories, big worlds</span></a>' +
+    '<a class="mega__card" href="journal.html"><img src="' + img('mum-hug') + '" alt=""><span>From the Journal</span></a>' +
   '</div></div>';
 
   document.body.insertAdjacentHTML('afterbegin',

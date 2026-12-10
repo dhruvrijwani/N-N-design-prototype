@@ -60,7 +60,7 @@
   .steps p { color: rgba(248, 242, 235, .72); font-size: var(--fs-small); }
   .steps__end { margin-top: 14px; font: italic 400 var(--fs-name)/1.4 var(--serif); color: var(--glow-2); }
   @media (max-width: 989px) { .steps li.is-on { transform: none; } }
-  .lw__wheel { grid-area: wheel; position: relative; width: min(540px, 100%); margin-inline: auto; }
+  .lw__wheel { grid-area: wheel; position: relative; width: min(450px, 100%); margin-inline: auto; }
   .lw__wheel::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, rgba(228, 171, 92, .3), rgba(228, 171, 92, 0) 68%); filter: blur(24px); transition: opacity .6s var(--ease); }
   .lw__wheel.is-spinning::before { opacity: 1.6; background: radial-gradient(circle, rgba(243, 211, 154, .42), rgba(228, 171, 92, 0) 70%); }
   .wheel { position: relative; display: block; width: 84%; aspect-ratio: 1; margin: 8% auto; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
