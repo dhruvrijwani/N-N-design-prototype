@@ -110,7 +110,7 @@
   function cur(ids) { return ids.indexOf(PAGE) > -1 ? ' is-cur' : ''; }
   var printLinks = Object.keys(PRINTS).map(function (k) { return '<li><a href="collection.html?print=' + k + '"><i class="pdot" data-print="' + k + '"></i>' + PRINTS[k].name + '</a></li>'; }).join('');
   var megaShop = '<div class="mega"><div class="wrap mega__in">' +
-    '<div><h4 class="t-label">By garment</h4><ul><li><a href="collection.html?g=sleepsuit">Sleepsuits</a></li><li><a href="collection.html?g=pj">PJ sets</a></li><li><a href="collection.html?g=socks">Grip socks</a></li><li><a href="collection.html">Shop all</a></li></ul></div>' +
+    '<div><h4 class="t-label">Shop</h4><ul><li><a href="collection.html?g=sleepwear">Sleepwear</a></li><li><a href="collection.html?g=socks">Socks</a></li><li><a href="bundles.html">Bundles &amp; Sets</a></li><li><a href="aerocool.html">The Science Behind AeroCool</a></li><li><a href="index.html#print-stories">Behind the Prints</a></li></ul></div>' +
     '<div><h4 class="t-label">By print</h4><ul>' + printLinks + '</ul></div>' +
     '<a class="mega__card" href="bundles.html"><img src="' + img('basket-wide') + '" alt=""><span>Build a bundle, save 7%</span></a>' +
   '</div></div>';
@@ -127,9 +127,7 @@
       '<button class="ibtn hdr__menu" type="button" data-open="menu" aria-label="Menu">' + I.menu + '</button>' +
       '<a class="hdr__logo" href="index.html" aria-label="Nurture & Next home">' + logo + '</a>' +
       '<nav class="hdr__nav" aria-label="Main">' +
-        '<div class="nav__i"><a class="' + cur(['collection', 'product']) + '" href="collection.html">Shop ' + I.down + '</a>' + megaShop + '</div>' +
-        '<div class="nav__i"><a class="' + cur(['bundles']) + '" href="bundles.html">Bundles</a></div>' +
-        '<div class="nav__i"><a class="' + cur(['aerocool']) + '" href="aerocool.html">AeroCool</a></div>' +
+        '<div class="nav__i"><a class="' + cur(['collection', 'product', 'bundles', 'aerocool']) + '" href="collection.html">Shop ' + I.down + '</a>' + megaShop + '</div>' +
         '<div class="nav__i"><a class="' + cur(['prints', 'library', 'journal']) + '" href="prints.html">Stories ' + I.down + '</a>' + megaStories + '</div>' +
         '<div class="nav__i"><a class="' + cur(['about']) + '" href="about.html">Our story</a></div>' +
       '</nav>' +
@@ -143,9 +141,9 @@
         '<div class="form__fields"><div class="ftr__row"><input type="email" required placeholder="Your email" aria-label="Email"><button type="submit">Subscribe</button></div></div><p class="ok" style="background:transparent;color:var(--cream);padding:12px 0 0;border:0">Thank you. You’re on the list.</p></form>' +
         '<div class="social"><a href="#" aria-label="Instagram">' + I.ig + '</a><a href="#" aria-label="WhatsApp">' + I.wa + '</a></div></div>' +
       '<div class="ftr__cols">' +
-        '<div><h4 class="t-label">Shop</h4><a href="collection.html?g=sleepsuit">Sleepsuits</a><a href="collection.html?g=pj">PJ sets</a><a href="collection.html?g=socks">Grip socks</a><a href="bundles.html">Bundles</a></div>' +
+        '<div><h4 class="t-label">Shop</h4><a href="collection.html?g=sleepwear">Sleepwear</a><a href="collection.html?g=socks">Socks</a><a href="bundles.html">Bundles &amp; Sets</a><a href="aerocool.html">The Science Behind AeroCool</a><a href="index.html#print-stories">Behind the Prints</a></div>' +
         '<div><h4 class="t-label">Stories</h4><a href="prints.html">Lumi’s wheel</a><a href="library.html">Lumi’s Library</a><a href="journal.html">Journal</a></div>' +
-        '<div><h4 class="t-label">About</h4><a href="about.html">Our story</a><a href="aerocool.html">AeroCool</a></div>' +
+        '<div><h4 class="t-label">About</h4><a href="about.html">Our story</a></div>' +
         '<div><h4 class="t-label">Help</h4><a href="help.html">Contact us</a><a href="help.html#faq">FAQs</a><a href="shipping.html">Shipping &amp; delivery</a><a href="returns.html">Exchanges &amp; returns</a><a href="help.html#track">Track your order</a></div>' +
       '</div></div>' +
       '<div class="ftr__bot"><span>United Arab Emirates · AED</span><span>© 2026 Nurture &amp; Next · <a href="#">Privacy</a> · <a href="#">Terms</a></span><span class="pay"><i>VISA</i><i>MASTERCARD</i><i>APPLE PAY</i></span></div>' +
@@ -154,9 +152,8 @@
     '<aside class="drawer drawer--l" aria-label="Menu" data-build="native" data-build-label="Mobile menu drawer with menu images" data-note-key="menu">' +
       '<div class="drawer__hd"><span class="hdr__logo" style="justify-self:start">' + logo + '</span><button class="ibtn" type="button" data-close aria-label="Close">' + I.close + '</button></div>' +
       '<div class="drawer__bd"><div class="mnav__tiles"><a href="collection.html?g=sleepsuit"><img src="' + img('sleepsuit-moon') + '" alt="">Sleepsuits · 0–12M</a><a href="collection.html?g=pj"><img src="' + img('girl-sleep-lamp') + '" alt="">PJ sets · 12M–4Y</a></div>' +
-        '<nav class="mnav"><details><summary>Shop <span>+</span></summary><div class="mnav__sub"><a href="collection.html">Shop all</a><a href="collection.html?g=socks">Grip socks</a>' +
+        '<nav class="mnav"><details><summary>Shop <span>+</span></summary><div class="mnav__sub"><a href="collection.html?g=sleepwear">Sleepwear</a><a href="collection.html?g=socks">Socks</a><a href="bundles.html">Bundles &amp; Sets</a><a href="aerocool.html">The Science Behind AeroCool</a><a href="index.html#print-stories">Behind the Prints</a>' +
           Object.keys(PRINTS).map(function (k) { return '<a href="collection.html?print=' + k + '"><i class="pdot" data-print="' + k + '"></i>' + PRINTS[k].name + '</a>'; }).join('') + '</div></details>' +
-          '<a href="bundles.html">Bundles</a><a href="aerocool.html">AeroCool</a>' +
           '<details><summary>Stories <span>+</span></summary><div class="mnav__sub"><a href="prints.html">Lumi’s wheel</a><a href="library.html">Lumi’s Library</a><a href="journal.html">Journal</a></div></details>' +
           '<a href="about.html">Our story</a><a href="help.html">Help</a></nav></div>' +
     '</aside>' +

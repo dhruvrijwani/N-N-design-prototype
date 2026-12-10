@@ -64,7 +64,7 @@
   var f = function (k) { return document.querySelector('[data-f="' + k + '"]'); };
   var q = new URLSearchParams(location.search);
   var st = { g: q.get('g') || '', print: q.get('print') || '', sort: '' };
-  var G = { '': ['Shop all', 'AeroCool sleepwear in three prints, and grip socks for little feet on the move.'], sleepsuit: ['Sleepsuits', 'One-piece AeroCool sleepsuits for 0–12 months, with a two-way zip and fold-over cuffs.'], pj: ['PJ sets', 'Two-piece AeroCool PJ sets for 12 months to 4 years.'], socks: ['Grip socks', 'Soft socks with grippy soles, for little feet on the move.'] };
+  var G = { '': ['Shop all', 'AeroCool sleepwear in three prints, and grip socks for little feet on the move.'], sleepsuit: ['Sleepsuits', 'One-piece AeroCool sleepsuits for 0–12 months, with a two-way zip and fold-over cuffs.'], sleepwear: ['Sleepwear', 'AeroCool sleepsuits for 0–12 months and PJ sets for 12 months to 4 years, in three prints.'], pj: ['PJ sets', 'Two-piece AeroCool PJ sets for 12 months to 4 years.'], socks: ['Grip socks', 'Soft socks with grippy soles, for little feet on the move.'] };
   var tiles = {
     ac: '<a class="tile bg-stone" href="aerocool.html" data-build="native" data-build-label="Promo tile in grid (Stiletto: image with text block / custom liquid)" data-note="4"><span class="t-label muted">AeroCool</span><div><p class="t-h3">Warm when it’s cool. Cool when it’s warm.</p><div class="tile__ac"><i style="background:var(--mustard)">Absorbs heat</i><i style="background:var(--sage)">Gives it back</i></div><span class="tlink">How it works</span></div></a>',
     bd: '<a class="tile bg-charcoal" href="bundles.html" data-note="5"><span class="bdc__save" style="color:var(--charcoal)">Save 7%</span><div><p class="t-h3">Any two sleepwear pieces, or two plus socks.</p><span class="tlink" style="margin-top:16px">Build a bundle</span></div></a>'
@@ -75,7 +75,7 @@
     f('desc').textContent = st.print ? 'The ' + NN.PRINTS[st.print].name + ' print, in the AeroCool sleepsuit and PJ set.' : G[st.g][1];
     f('band').innerHTML = st.print ? '<div class="pband pfield" data-print="' + st.print + '"><div class="pband__art">' + NN.ART[st.print] + '</div><div><span class="t-label" style="opacity:.75">Story ' + NN.PRINTS[st.print].n + ' of 3</span><p class="t-h2" style="margin-top:8px">' + NN.PRINTS[st.print].line + '</p></div><a class="btn ' + (st.print === 'moon' ? 'btn--light' : '') + '" href="print-story.html?s=' + st.print + '">Read the story</a></div>' : '';
     document.querySelectorAll('[data-group]').forEach(function (grp) { var k = grp.getAttribute('data-group'); grp.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-v') === st[k]); }); });
-    var ids = NN.ORDER.filter(function (id) { var p = NN.P[id]; return (!st.g || p.g === st.g) && (!st.print || p.print === st.print); });
+    var ids = NN.ORDER.filter(function (id) { var p = NN.P[id]; return (!st.g || p.g === st.g || (st.g === 'sleepwear' && p.g !== 'socks')) && (!st.print || p.print === st.print); });
     if (st.sort) ids.sort(function (a, b) { return (NN.P[a].price - NN.P[b].price) * (st.sort === 'low' ? 1 : -1); });
     f('count').textContent = ids.length + (ids.length === 1 ? ' product' : ' products');
     var html = ids.map(NN.pc);
