@@ -114,9 +114,8 @@
     '<div><h4 class="t-label">By print</h4><ul>' + printLinks + '</ul></div>' +
     '<a class="mega__card" href="bundles.html"><img src="' + img('basket-wide') + '" alt=""><span>Build a bundle, save 7%</span></a>' +
   '</div></div>';
-  var megaStories = '<div class="mega"><div class="wrap mega__in mega__in--stories">' +
-    Object.keys(PRINTS).map(function (k) { return '<a class="mega__cover cov" href="print-story.html?s=' + k + '" data-print="' + k + '"><div class="cov__art">' + ART['cover-' + k] + '</div><b>' + PRINTS[k].name + '</b></a>'; }).join('') +
-    '<div><h4 class="t-label">Stories</h4><ul><li><a href="prints.html">Lumi’s wheel</a></li><li><a href="library.html">Lumi’s Library</a></li><li><a href="journal.html">Journal</a></li></ul></div>' +
+  var megaStories = '<div class="mega mega--sm"><div class="mega__in mega__in--stories">' +
+    '<div><h4 class="t-label">Books &amp; Resources</h4><ul><li><a href="prints.html">Lumi’s World</a></li><li><a href="library.html">Shop Our Books</a></li><li><a href="journal.html">The Journal</a></li></ul></div>' +
   '</div></div>';
 
   document.body.insertAdjacentHTML('afterbegin',
@@ -128,7 +127,7 @@
       '<a class="hdr__logo" href="index.html" aria-label="Nurture & Next home">' + logo + '</a>' +
       '<nav class="hdr__nav" aria-label="Main">' +
         '<div class="nav__i"><a class="' + cur(['collection', 'product', 'bundles', 'aerocool']) + '" href="collection.html">Shop ' + I.down + '</a>' + megaShop + '</div>' +
-        '<div class="nav__i"><a class="' + cur(['prints', 'library', 'journal']) + '" href="prints.html">Stories ' + I.down + '</a>' + megaStories + '</div>' +
+        '<div class="nav__i"><a class="' + cur(['prints', 'library', 'journal']) + '" href="prints.html">Books &amp; Resources ' + I.down + '</a>' + megaStories + '</div>' +
         '<div class="nav__i"><a class="' + cur(['about']) + '" href="about.html">Our story</a></div>' +
       '</nav>' +
       '<div class="hdr__r"><a class="ibtn d-only" href="collection.html" aria-label="Search">' + I.search + '</a><a class="ibtn d-only" href="help.html" aria-label="Account">' + I.user + '</a>' +
@@ -142,7 +141,7 @@
         '<div class="social"><a href="#" aria-label="Instagram">' + I.ig + '</a><a href="#" aria-label="WhatsApp">' + I.wa + '</a></div></div>' +
       '<div class="ftr__cols">' +
         '<div><h4 class="t-label">Shop</h4><a href="collection.html?g=sleepwear">Sleepwear</a><a href="collection.html?g=socks">Socks</a><a href="bundles.html">Bundles &amp; Sets</a><a href="aerocool.html">The Science Behind AeroCool</a><a href="index.html#print-stories">Behind the Prints</a></div>' +
-        '<div><h4 class="t-label">Stories</h4><a href="prints.html">Lumi’s wheel</a><a href="library.html">Lumi’s Library</a><a href="journal.html">Journal</a></div>' +
+        '<div><h4 class="t-label">Books &amp; Resources</h4><a href="prints.html">Lumi’s World</a><a href="library.html">Shop Our Books</a><a href="journal.html">The Journal</a></div>' +
         '<div><h4 class="t-label">About</h4><a href="about.html">Our story</a></div>' +
         '<div><h4 class="t-label">Help</h4><a href="help.html">Contact us</a><a href="help.html#faq">FAQs</a><a href="shipping.html">Shipping &amp; delivery</a><a href="returns.html">Exchanges &amp; returns</a><a href="help.html#track">Track your order</a></div>' +
       '</div></div>' +
@@ -154,7 +153,7 @@
       '<div class="drawer__bd"><div class="mnav__tiles"><a href="collection.html?g=sleepsuit"><img src="' + img('sleepsuit-moon') + '" alt="">Sleepsuits · 0–12M</a><a href="collection.html?g=pj"><img src="' + img('girl-sleep-lamp') + '" alt="">PJ sets · 12M–4Y</a></div>' +
         '<nav class="mnav"><details><summary>Shop <span>+</span></summary><div class="mnav__sub"><a href="collection.html?g=sleepwear">Sleepwear</a><a href="collection.html?g=socks">Socks</a><a href="bundles.html">Bundles &amp; Sets</a><a href="aerocool.html">The Science Behind AeroCool</a><a href="index.html#print-stories">Behind the Prints</a>' +
           Object.keys(PRINTS).map(function (k) { return '<a href="collection.html?print=' + k + '"><i class="pdot" data-print="' + k + '"></i>' + PRINTS[k].name + '</a>'; }).join('') + '</div></details>' +
-          '<details><summary>Stories <span>+</span></summary><div class="mnav__sub"><a href="prints.html">Lumi’s wheel</a><a href="library.html">Lumi’s Library</a><a href="journal.html">Journal</a></div></details>' +
+          '<details><summary>Books &amp; Resources <span>+</span></summary><div class="mnav__sub"><a href="prints.html">Lumi’s World</a><a href="library.html">Shop Our Books</a><a href="journal.html">The Journal</a></div></details>' +
           '<a href="about.html">Our story</a><a href="help.html">Help</a></nav></div>' +
     '</aside>' +
     '<aside class="drawer drawer--r is-bag" aria-label="Bag" data-build="native" data-build-label="Quick cart: free shipping bar at AED 500" data-note-key="bag">' +

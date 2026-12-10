@@ -154,7 +154,11 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), visibility var(--t-fast); }
 .nav__i:hover .mega, .nav__i:focus-within .mega { opacity: 1; visibility: visible; transform: none; }
 .mega__in { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 48px; padding-block: 32px 40px; }
-.mega__in--stories { grid-template-columns: repeat(3, 1fr) 1fr; }
+.mega__in--stories { grid-template-columns: 1fr; }
+/* Books & Resources: three links, so a compact dropdown under its menu item */
+.nav__i:has(.mega--sm) { position: relative; }
+.mega--sm { left: -28px; right: auto; top: 100%; width: max-content; min-width: 260px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0, 0, 0, .08); }
+.mega--sm .mega__in { padding: 22px 28px 24px; gap: 0; }
 .mega h4 { margin-bottom: 14px; color: var(--ink-3); }
 .mega li a { display: flex; align-items: center; gap: 10px; padding: 6px 0; font: 400 var(--fs-h3)/1.25 var(--serif); transition: color var(--t-fast) var(--ease); }
 .mega li a:hover { color: var(--taupe-text); }
