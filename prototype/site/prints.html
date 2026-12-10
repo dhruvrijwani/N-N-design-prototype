@@ -26,10 +26,10 @@
 
   /* the sky: a moon and a few stars that twinkle */
   .sky { position: absolute; inset: 0; pointer-events: none; }
-  .sky__moon { position: absolute; top: clamp(18px, 4vw, 56px); left: 46%; width: clamp(40px, 4.6vw, 70px); filter: drop-shadow(0 0 18px rgba(243, 211, 154, .45)); }
+  .sky__moon { position: absolute; top: clamp(18px, 4vw, 56px); left: 56%; width: clamp(40px, 4.6vw, 70px); filter: drop-shadow(0 0 18px rgba(243, 211, 154, .45)); }
   .sky__gold { position: absolute; width: var(--s, 28px); filter: drop-shadow(0 0 12px rgba(243, 211, 154, .4)); animation: glint 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
   @keyframes glint { 0%, 100% { opacity: .8; transform: scale(.9) rotate(-5deg); } 50% { opacity: 1; transform: scale(1) rotate(5deg); } }
-  .sky__balloon { position: absolute; top: clamp(24px, 4vw, 60px); left: 36%; width: clamp(38px, 4.2vw, 60px); filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); animation: drift 9s ease-in-out infinite; }
+  .sky__balloon { position: absolute; top: clamp(24px, 4vw, 60px); left: 47%; width: clamp(38px, 4.2vw, 60px); filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35)); animation: drift 9s ease-in-out infinite; }
   @keyframes drift { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(10px, -14px) rotate(3deg); } }
   .sky__star { position: absolute; width: var(--s, 12px); color: var(--glow-2); animation: twinkle 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
   @keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
@@ -37,12 +37,25 @@
   @media (max-width: 749px) { .sky__balloon, .sky__gold { display: none; } }
 
   /* the wheel, as the hero */
-  .lw { display: grid; gap: 32px; padding-block: clamp(44px, 6vw, 96px) clamp(84px, 9vw, 140px); grid-template-areas: "copy" "wheel" "act" "pick"; }
-  @media (min-width: 990px) { .lw { grid-template-columns: 1fr 1.05fr; grid-template-areas: "copy wheel" "act wheel" "pick pick"; column-gap: 72px; row-gap: 28px; align-items: center; } .lw__copy { align-self: end; } .lw__act { align-self: start; } }
+  .lw { display: grid; gap: 32px; padding-block: clamp(44px, 6vw, 96px) clamp(84px, 9vw, 140px); grid-template-areas: "copy" "wheel" "steps" "act" "pick"; }
+  @media (min-width: 990px) { .lw { grid-template-columns: 1fr 1.05fr; grid-template-areas: "copy wheel" "steps wheel" "act wheel" "pick pick"; column-gap: 72px; row-gap: 24px; align-items: center; } .lw__copy { align-self: end; } .lw__act { align-self: start; } }
   .lw__copy { grid-area: copy; }
   .lw__copy .t-display { margin: 14px 0 18px; }
   .lw__copy p { max-width: 30em; color: rgba(248, 242, 235, .78); font-size: var(--fs-lead); }
   .lw__act { grid-area: act; }
+  /* the bedtime ritual, beside the wheel: each step lights up as the wheel gets there */
+  .lw { --nn-icon-ink: var(--glow-2); --nn-icon-accent: var(--glow); --nn-icon-tint: rgba(243, 211, 154, .1); --nn-icon-bg: var(--night-3); --nn-icon-cool: #9db7b8; }
+  .lw__steps { grid-area: steps; }
+  .steps { display: grid; gap: 10px; }
+  .steps li { display: grid; grid-template-columns: 52px 1fr; gap: 2px 16px; align-items: center; padding: 12px 16px 12px 12px; border-radius: 16px; border: 1px solid rgba(243, 211, 154, .12); background: rgba(34, 50, 79, .45); opacity: .55; transition: opacity .5s var(--ease), border-color .5s var(--ease), background .5s var(--ease), transform .5s var(--ease); }
+  .steps li.is-on { opacity: 1; border-color: rgba(243, 211, 154, .5); background: rgba(34, 50, 79, .85); transform: translateX(4px); }
+  .steps li.is-done { opacity: .8; }
+  .steps__ic { grid-row: span 2; width: 52px; height: 52px; }
+  .steps b { font: 400 var(--fs-name)/1.25 var(--serif); }
+  .steps b i { font-style: normal; color: var(--glow); margin-right: 6px; }
+  .steps p { color: rgba(248, 242, 235, .72); font-size: var(--fs-small); }
+  .steps__end { margin-top: 14px; font: italic 400 var(--fs-name)/1.4 var(--serif); color: var(--glow-2); }
+  @media (max-width: 989px) { .steps li.is-on { transform: none; } }
   .lw__wheel { grid-area: wheel; position: relative; width: min(540px, 100%); margin-inline: auto; }
   .lw__wheel::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, rgba(228, 171, 92, .3), rgba(228, 171, 92, 0) 68%); filter: blur(24px); transition: opacity .6s var(--ease); }
   .lw__wheel.is-spinning::before { opacity: 1.6; background: radial-gradient(circle, rgba(243, 211, 154, .42), rgba(228, 171, 92, 0) 70%); }
@@ -103,24 +116,9 @@
   .bk__buy { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid rgba(243, 211, 154, .55); font: 500 var(--fs-label)/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--glow-2); transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
   .bk__buy:hover { background: var(--glow); border-color: var(--glow); color: var(--night); }
 
-  /* soft rolling hills between the sky and the ritual */
-  .hills { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(36px, 5.5vw, 84px); color: var(--night-2); }
+  /* soft rolling hills between the night and the Library card */
+  .hills { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(36px, 5.5vw, 84px); color: var(--card); }
 
-  /* ritual: still night, a shade lighter */
-  .ritual { background: var(--night-2); padding-bottom: calc(var(--sec, 96px) + 40px); }
-  .ritual::before { opacity: .3; }
-  .ritual::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 60px; pointer-events: none;
-    background: radial-gradient(circle at 50% 100%, var(--card) 34px, transparent 35px) 0 100% / 80px 36px repeat-x, radial-gradient(circle at 50% 100%, var(--card) 52px, transparent 53px) 40px 100% / 136px 56px repeat-x, linear-gradient(var(--card), var(--card)) 0 100% / 100% 18px no-repeat; }
-  .use { position: relative; display: grid; gap: 18px; }
-  @media (min-width: 750px) { .use { grid-template-columns: repeat(3, 1fr); gap: 28px; } .use::before { content: ""; position: absolute; top: 62px; left: 16%; right: 16%; border-top: 1.5px dashed rgba(243, 211, 154, .45); } }
-  .use li { position: relative; padding: 26px 24px 28px; border-radius: 22px; background: rgba(34, 50, 79, .72); border: 1px solid rgba(243, 211, 154, .14); }
-  @media (min-width: 750px) { .use li { text-align: center; } .use li .use__ic { margin-inline: auto; } }
-  /* the ritual icons come from the brand icon set (assets/icons), recoloured in lamplight gold */
-  .ritual { --nn-icon-ink: var(--glow-2); --nn-icon-accent: var(--glow); --nn-icon-tint: rgba(243, 211, 154, .1); --nn-icon-bg: var(--night-3); --nn-icon-cool: #9db7b8; }
-  .use__ic { display: block; width: 72px; height: 72px; margin-bottom: 14px; }
-  .use__n { display: block; margin-bottom: 4px; font: 500 10px/1.3 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--glow); }
-  .use .t-name { font-size: var(--fs-h3); }
-  .use p { margin-top: 6px; color: rgba(248, 242, 235, .72); font-size: var(--fs-small); }
 
   /* the Library, on the card's warm paper */
   .lw-card { background: var(--card); color: var(--charcoal); }
@@ -162,9 +160,17 @@
     </div>
     <div class="wrap lw">
       <div class="lw__copy rv">
-        <span class="kicker">From the box</span>
-        <h1 class="t-display">Where will Lumi venture <em>tonight?</em></h1>
-        <p>Inside every box is Lumi’s spin wheel. Each slice is one of his adventures from the Library. Spin it, start the story together, then find the book.</p>
+        <span class="kicker">Our little bedtime ritual</span>
+        <h1 class="t-display">Where will <em>tonight</em><br> take you?</h1>
+        <p>One little spin. A story waiting to happen.</p>
+      </div>
+      <div class="lw__steps rv" data-build="custom" data-build-label="Part of the wheel section: the three ritual steps as blocks (icon from the brand icon set, title, text), recoloured gold. Each step lights up with the wheel: step 1 while it spins, step 2 when it lands, step 3 just after" data-build-pos="tr" data-note="3">
+        <ol class="steps" data-f="steps">
+          <li class="is-on"><span class="steps__ic" data-nn-icon="spin"></span><b><i>1</i>Give it a spin</b><p>Where will Lumi land tonight?</p></li>
+          <li><span class="steps__ic" data-nn-icon="tell"></span><b><i>2</i>What could happen there?</b><p>A curious place. A thousand possibilities.</p></li>
+          <li><span class="steps__ic" data-nn-icon="tuck-in"></span><b><i>3</i>Let the story unfold</b><p>Make up a story together. The sillier, the better!</p></li>
+        </ol>
+        <p class="steps__end">And tomorrow? Who knows where the wheel will take you…</p>
       </div>
       <div class="lw__wheel rv" data-f="stage" data-build="custom" data-build-label="The printed wheel from the original artwork file, as two layers (the six pictures, and Lumi’s centre with the arrow). Custom section: tap the wheel or the button, the whole wheel turns one way and the centre the other, the lamps chase, slices link to the Library" data-build-pos="br" data-note="2">
         <svg class="wheel__spin" viewBox="0 0 100 100" aria-hidden="true">
@@ -195,17 +201,6 @@
     <svg class="hills" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 52C120 22 250 18 380 40s250 40 390 18 260-50 400-34 200 34 270 26V84H0Z"/></svg>
   </section>
 
-  <section class="night ritual sec" data-build="custom" data-build-label="Icon row (theme section nn-icon-row): 3 columns, icons from the brand icon set (spin, tell, tuck-in) recoloured gold through the section’s icon colour settings, section colours navy and gold. Cloud edge: section Custom CSS" data-note="3">
-    <div class="wrap">
-      <span class="kicker">How to play</span>
-      <h2 class="t-h2" style="margin:10px 0 32px">A bedtime ritual in three steps</h2>
-      <ol class="use">
-        <li><span class="use__ic" data-nn-icon="spin"></span><span class="use__n">Step one</span><b class="t-name">Spin</b><p>Let them spin Lumi’s wheel from the box, or the one on this page.</p></li>
-        <li><span class="use__ic" data-nn-icon="tell"></span><span class="use__n">Step two</span><b class="t-name">Tell</b><p>Say where Lumi is going tonight. They decide what happens next.</p></li>
-        <li><span class="use__ic" data-nn-icon="tuck-in"></span><span class="use__n">Step three</span><b class="t-name">Tuck in</b><p>Finish with Lumi’s book for that adventure, read slowly, lights low.</p></li>
-      </ol>
-    </div>
-  </section>
 
   <section class="lw-card sec" id="library" data-build="native" data-build-label="Stiletto Image with text: section colours card paper and navy button. Fanned covers with Lumi: one composed image (or section Custom CSS)" data-note="4">
     <div class="wrap libband">
@@ -265,6 +260,10 @@
     }
   }
 
+  // the ritual steps follow the wheel: 1 while it spins, 2 when it lands, 3 a moment later
+  var steps = f('steps').children, t3;
+  function step(k) { for (var i = 0; i < steps.length; i++) { steps[i].classList.toggle('is-on', i === k); steps[i].classList.toggle('is-done', i < k); } }
+
   function spin(pick) {
     if (busy) return; busy = true;
     if (pick == null) pick = Math.floor(Math.random() * n);
@@ -280,7 +279,9 @@
     f('base').style.transform = 'rotate(' + base + 'deg)';
     f('spinner').style.transform = 'rotate(' + rot + 'deg)';
     result.style.opacity = .4;
+    clearTimeout(t3); step(0);
     setTimeout(function () {
+      step(1); t3 = setTimeout(function () { step(2); }, reduce ? 50 : 1800);
       busy = false; result.style.opacity = 1; stage.classList.remove('is-spinning');
       var b = S[pick];
       document.querySelector('.bk[data-k="' + pick + '"]').classList.add('is-on');
