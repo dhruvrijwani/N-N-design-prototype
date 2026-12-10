@@ -29,14 +29,19 @@
   @media (min-width: 990px) { .lhead { grid-template-columns: 1.3fr 1fr; gap: 64px; } }
   .lhead .t-display { margin: 14px 0 18px; }
   .lhead p { max-width: 32em; color: rgba(248, 242, 235, .78); font-size: var(--fs-lead); }
-  .lhead__art { position: relative; width: min(320px, 72%); margin-inline: auto; color: var(--night); --p-soft: #f6f2ec; }
-  .lhead__art::before { content: ""; position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(circle, rgba(228, 171, 92, .32), rgba(228, 171, 92, 0) 65%); filter: blur(18px); }
-  .lhead__art img { position: relative; display: block; width: 100%; height: auto; }
-  /* Lumi with a few things from his adventures floating around him */
-  .lhead__lumi { position: relative; z-index: 1; width: 78%; margin-inline: auto; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .35)); }
-  .lhead__obj { position: absolute !important; z-index: 2; width: var(--w, 22%) !important; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35)); animation: bob 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
-  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) * -1)); } }
-  @media (prefers-reduced-motion: reduce) { .lhead__obj { animation: none; } }
+  /* an open storybook, with things from the stories rising out of its pages */
+  .lhead__art { position: relative; width: min(460px, 92%); margin-inline: auto; padding-top: 46%; }
+  .lhead__art::before { content: ""; position: absolute; left: 10%; right: 10%; top: 4%; bottom: 10%; border-radius: 50%; background: radial-gradient(circle at 50% 70%, rgba(243, 211, 154, .38), rgba(228, 171, 92, 0) 66%); filter: blur(22px); }
+  .lhead__book { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .4)); }
+  .lhead__obj { position: absolute; z-index: 2; width: var(--w, 16%); height: auto; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35)); animation: rise 7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .lhead__line { position: absolute; z-index: 2; width: var(--w, 14%); height: auto; color: var(--cream); animation: rise 8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes rise { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-12px) rotate(calc(var(--r, 0deg) * -1)); } }
+  .lhead__trail { position: absolute; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  @media (prefers-reduced-motion: reduce) { .lhead__obj, .lhead__line { animation: none; } }
+  /* each series keeps its own characters: Lumi beside his books */
+  .series__lumi { width: clamp(72px, 8vw, 104px); margin-right: 8px; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); }
+  .series__who { display: flex; align-items: flex-end; gap: 12px; }
+  .series__lumi img { display: block; width: 100%; height: auto; }
 
   .series { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 32px; margin-bottom: 32px; }
   .series h2 { margin-top: 10px; }
@@ -65,29 +70,54 @@
 </head>
 <body data-page="library" class="lw-page">
 <main>
-  <section class="night" data-build="native" data-build-label="Image with text, section colours set to navy and gold (Stiletto sets colours per section), as Lumi’s page. Lumi with objects from his adventures around him: one composed image, or small CSS" data-note="1">
+  <section class="night" data-build="native" data-build-label="Image with text, section colours set to navy and gold (Stiletto sets colours per section). The open storybook with things from the stories rising out of it: one composed image (NEEDS INPUT: a final illustration from the client’s illustrator)" data-note="1">
     <div class="wrap lhead">
       <div class="rv">
-        <span class="kicker">Lumi’s Library</span>
-        <h1 class="t-display">Little stories, <em>big worlds</em></h1>
-        <p>Picture books for curious little minds, and gentle stories that make the small challenges of growing up easier to talk about.</p>
+        <span class="kicker">Nurture &amp; Next Books Collection</span>
+        <h1 class="t-display">Little stories, <em>big worlds.</em></h1>
+        <p>From extraordinary adventures to everyday little challenges. Stories for curious minds and growing hearts.</p>
         <a class="btn btn--line-light" href="prints.html" style="margin-top:28px">Spin Lumi’s wheel</a>
       </div>
       <div class="lhead__art rv">
-        <div class="lhead__lumi" data-art="lumi"></div>
-        <img class="lhead__obj" src="assets/img/lumi/obj-balloon.webp" alt="" style="left:-6%;top:-4%;--w:20%;--r:-4deg">
-        <img class="lhead__obj" src="assets/img/lumi/obj-moon.webp" alt="" style="right:-4%;top:-8%;--w:20%;--d:-2s;--r:6deg">
-        <img class="lhead__obj" src="assets/img/lumi/obj-star.webp" alt="" style="right:-12%;top:38%;--w:14%;--d:-4s;--r:8deg">
-        <img class="lhead__obj" src="assets/img/lumi/obj-key.webp" alt="" style="left:-16%;top:44%;--w:24%;--d:-1s;--r:-6deg">
-        <img class="lhead__obj" src="assets/img/lumi/obj-train.webp" alt="" style="left:-10%;bottom:-8%;--w:28%;--d:-3s;--r:-2deg">
-        <img class="lhead__obj" src="assets/img/lumi/obj-boat.webp" alt="" style="right:-14%;bottom:-6%;--w:30%;--d:-5s;--r:3deg">
+        <svg class="lhead__trail" viewBox="0 0 400 390" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M200 250 C170 200 250 180 220 130 S150 80 190 30" fill="none" stroke="rgba(243,211,154,.6)" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round"/>
+          <path d="M196 252 C120 220 90 170 60 120" fill="none" stroke="rgba(243,211,154,.45)" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round"/>
+          <path d="M206 252 C280 222 320 180 350 130" fill="none" stroke="rgba(243,211,154,.45)" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round"/>
+        </svg>
+        <img class="lhead__obj" src="assets/img/lumi/obj-balloon.webp" alt="" style="left:40%;top:0;--w:15%;--r:-4deg">
+        <img class="lhead__obj" src="assets/img/lumi/obj-moon.webp" alt="" style="right:14%;top:2%;--w:13%;--d:-2s;--r:6deg">
+        <img class="lhead__obj" src="assets/img/lumi/obj-star.webp" alt="" style="left:20%;top:6%;--w:9%;--d:-4s;--r:8deg">
+        <img class="lhead__obj" src="assets/img/lumi/obj-boat.webp" alt="" style="left:22%;top:30%;--w:17%;--d:-1s;--r:3deg">
+        <img class="lhead__obj" src="assets/img/lumi/obj-key.webp" alt="" style="right:22%;top:30%;--w:13%;--d:-3s;--r:-6deg">
+        <svg class="lhead__line" viewBox="0 0 60 70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="left:6%;top:24%;--w:12%;--d:-2s;--r:-5deg" aria-hidden="true"><path d="M30 68V24M30 46 16 34M30 38l14-12M30 54l12-8"/><circle cx="16" cy="28" r="7" fill="#f6f2ec" stroke="none"/><circle cx="44" cy="20" r="8" fill="#f6f2ec" stroke="none"/><circle cx="30" cy="14" r="9" fill="#f6f2ec" stroke="none"/><circle cx="43" cy="42" r="5" fill="#f6f2ec" stroke="none"/></svg>
+        <svg class="lhead__line" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="right:6%;top:26%;--w:13%;--d:-5s;--r:6deg" aria-hidden="true"><circle cx="35" cy="35" r="15" fill="#f6f2ec" stroke="none"/><path d="M28 33h4M38 33h4M29 39c3 3 9 3 12 0" stroke="#1d2a45"/><path d="M35 6v8M35 56v8M6 35h8M56 35h8M14 14l6 6M50 50l6 6M56 14l-6 6M20 50l-6 6"/></svg>
+        <svg class="lhead__book" viewBox="0 0 400 210" aria-hidden="true">
+          <defs>
+            <linearGradient id="pgL" x1="0" x2="1"><stop offset="0" stop-color="#efe4d2"/><stop offset=".85" stop-color="#f8f2e8"/><stop offset="1" stop-color="#d9ccb7"/></linearGradient>
+            <linearGradient id="pgR" x1="1" x2="0"><stop offset="0" stop-color="#efe4d2"/><stop offset=".85" stop-color="#f8f2e8"/><stop offset="1" stop-color="#d9ccb7"/></linearGradient>
+          </defs>
+          <!-- cover -->
+          <path d="M200 196 C150 178 72 176 8 190 L18 70 C80 58 150 62 200 82 C250 62 320 58 382 70 L392 190 C328 176 250 178 200 196Z" fill="#2c3d5e" stroke="#e4ab5c" stroke-width="1.2"/>
+          <!-- page edges -->
+          <path d="M200 188 C152 172 78 170 18 182 L26 72 C86 60 152 64 200 84 C248 64 314 60 374 72 L382 182 C322 170 248 172 200 188Z" fill="#d9ccb7"/>
+          <path d="M200 182 C152 166 80 164 22 176 M200 182 C248 166 320 164 378 176" fill="none" stroke="#bfae94" stroke-width=".8"/>
+          <!-- pages -->
+          <path d="M200 176 C154 160 84 158 28 170 L36 68 C92 56 156 60 200 80Z" fill="url(#pgL)"/>
+          <path d="M200 176 C246 160 316 158 372 170 L364 68 C308 56 244 60 200 80Z" fill="url(#pgR)"/>
+          <path d="M200 80 L200 176" stroke="#c9b89c" stroke-width="1"/>
+          <!-- lines of story -->
+          <g fill="none" stroke="#b9a88f" stroke-width="1.6" stroke-linecap="round" opacity=".7">
+            <path d="M60 98 C96 90 140 92 176 102 M58 112 C94 104 138 106 174 116 M56 126 C92 118 136 120 172 130 M54 140 C80 134 104 134 128 138"/>
+            <path d="M224 102 C260 92 304 90 340 98 M226 116 C262 106 306 104 342 112 M228 130 C264 120 308 118 344 126 M272 138 C296 134 320 134 346 140"/>
+          </g>
+        </svg>
       </div>
     </div>
   </section>
 
   <section class="night night--2 sec" data-build="native" data-build-label="Collection grid: books as products. Button = external Amazon link (metafield) or 'Coming soon' tag" data-note="2">
     <div class="wrap">
-      <div class="series"><div><span class="kicker">Series one · the adventures on Lumi’s wheel</span><h2 class="t-h2">Lumi’s Wonder Trails</h2></div><div class="series__facts"><span>Ages 2–4</span><span>Illustrated paperback</span><span>AED 49</span></div></div>
+      <div class="series"><div class="series__who"><span class="series__lumi" data-art="lumi"></span><div><span class="kicker">Series one · the adventures on Lumi’s wheel</span><h2 class="t-h2">Lumi’s Wonder Trails</h2></div></div><div class="series__facts"><span>Ages 2–4</span><span>Illustrated paperback</span><span>AED 49</span></div></div>
       <div class="books" data-books="a"></div>
     </div>
   </section>
